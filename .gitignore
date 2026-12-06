@@ -1,0 +1,38 @@
+# Build artifacts
+/dist/
+/build/
+*.exe
+*.pdb
+*.test
+
+# Local state and configuration
+/gateway-state/
+/gateway-work/
+/gateway.cfg
+/gateway.cfg.bak
+/gateway-startup.log
+/devkit-location.txt
+/toolchains/
+/logs/
+/cache/
+/temp/
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+
+# Local models and user workspace
+*.gguf
+*.omodel
+/Projects/
+
+# Local tools and OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Vendored source dependencies are intentionally tracked.
