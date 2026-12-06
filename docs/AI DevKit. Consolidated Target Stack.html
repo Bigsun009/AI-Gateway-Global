@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>AI DevKit consolidated target stack</title>
+<style>
+:root { color-scheme: light; --paper:#f7f6f1; --text:#192829; --muted:#4e6060; --line:#d3d9d5; --accent:#175758 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--text); background:var(--paper); font:1rem/1.6 system-ui,sans-serif }
+main { max-width:76rem; margin:auto; padding:2.5rem clamp(1rem, 4vw, 3rem) 4rem }
+header { padding-bottom:1.75rem; border-bottom:2px solid var(--accent) }
+h1,h2,h3 { letter-spacing:-.02em; line-height:1.18 }
+h1 { margin:.2rem 0 1rem; font-size:clamp(2rem,4vw,3.8rem) }
+h2 { margin:2.8rem 0 .85rem; font-size:clamp(1.5rem,3vw,2.1rem) }
+h3 { margin:1.8rem 0 .7rem; font-size:1.24rem }
+p { max-width:82ch }
+a { color:var(--accent); text-underline-offset:.18em }
+nav ul { display:flex; flex-wrap:wrap; gap:.3rem 1.35rem; padding:0; list-style:none }
+.stack-nav { display:flex; flex-wrap:wrap; gap:.35rem 1.3rem; padding-left:1rem; border-left:2px solid var(--accent) }
+.table-wrap { overflow:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); background:white }
+table { width:100%; min-width:35rem; border-collapse:collapse; font-size:.93rem }
+th,td { text-align:left; vertical-align:top; padding:.75rem .85rem; border-bottom:1px solid var(--line) }
+th { background:#e9efec } tr:last-child td { border-bottom:0 }
+td:first-child { width:23% }
+code { color:#184b4c; overflow-wrap:anywhere; font-size:.92em }
+.subtle { color:var(--muted); font-size:.86em }
+details { margin:.55rem 0 }
+details > summary { cursor:pointer; color:var(--accent); font-weight:600 }
+details p { margin:.35rem 0 .25rem }
+aside { border-left:3px solid var(--accent); padding:.15rem 1rem; background:#e9efec }
+@media print {
+  body, .table-wrap { background:white }
+  main { padding:0 } nav { display:none } tr { break-inside:avoid } h2,h3 { break-after:avoid } table { min-width:0 }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>AI DevKit consolidated target stack</h1>
+<p>Tools for project development with AI Gateway 0.3.14.22 (source). Package <strong>AI DevKit 0.6.0 P03</strong> for Windows x64, profile registry <strong>P03-R1</strong>.</p>
+<nav aria-label="Document sections"><ul>
+<li><a href="#scope">Distribution size</a></li><li><a href="#active">Active components</a></li>
+<li><a href="#profiles">23 development profiles</a></li><li><a href="#incoming">Manual tools and sources</a></li>
+<li><a href="#gateway">Using the package in Gateway</a></li>
+</ul></nav>
+</header>
+<section id="scope">
+<h2>Distribution scope and contents</h2>
+<p>Gateway attaches the extracted DevKit directory, validates manifests and controls tool execution. Terminal and MCP commands are available through <code>AI Gateway.exe devkit</code>.</p>
+<p><strong>25 active packages</strong> contain 50,392 files totaling <strong>6.04 GB (5.63 GiB)</strong>. The distribution also contains two standalone manual tools, a PortableGit distribution, 198 Go and Rust source archives, and nine additional Vite, Vue, Fyne and PySide6 packages. The total extracted size is approximately 6.71 GB.</p>
+<p>Each package groups tools, libraries and support files for an entire domain. Roughly 68% of the active set's size comes from Rust, the .NET SDK, Playwright with browsers, LLVM-MinGW and MySQL.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Largest packages</th><th scope="col">Version</th><th scope="col">Size, MiB</th></tr></thead><tbody>
+<tr><td>Rust</td><td>1.100.1</td><td>908,3</td></tr>
+<tr><td>.NET SDK</td><td>10.0.404</td><td>864,5</td></tr>
+<tr><td>Playwright</td><td>1.65.3</td><td>854,2</td></tr>
+<tr><td>LLVM-MinGW</td><td>20261202</td><td>718,2</td></tr>
+<tr><td>MySQL</td><td>9.7.4.1</td><td>537,0</td></tr>
+</tbody></table></div></section>
+<section id="active">
+<h2>Active components by domain</h2>
+<p>Versions and sizes are taken from the extracted package manifest. The Contents column lists the main tools, runtimes and libraries found in each package.</p>
+<div class="stack-nav"><a href="#go">Go and Windows interfaces</a>
+<a href="#native">Rust and native builds</a>
+<a href="#windows">.NET and Windows automation</a>
+<a href="#python">Python and web services</a>
+<a href="#web">Web interfaces and browser tests</a>
+<a href="#data">Databases and local analytics</a>
+<a href="#ops">Engineering utilities</a></div>
+<section id="go"><h3>Go and Windows interfaces</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>Go 1.27.4</strong><br/><span class="subtle">229.4 MiB · 12,124 files</span></td><td>Compiler, assembler, linker, gofmt, cgo, vet and coverage tools. The standard library includes net/http, html/template, crypto/tls, encoding/json and database/sql.</td><td>CLI programs, local services, HTTP APIs, HTML websites, testing and formatting Go code. A third-party SQL driver requires a project module.</td></tr>
+<tr><td><strong>Fairy 0.1.35</strong><br/><span class="subtle">2.9 MiB · 288 files</span></td><td>Declarative Windows GUI. The vendor tree contains Fairy, golang.org/x/image 0.45.0 and golang.org/x/sys 0.49.0. The Fairy test example is in Testing/Go.</td><td>Desktop panels, configuration utilities, forms and interfaces with Win32 integration.</td></tr>
+<tr><td><strong>Gio 0.10.3</strong><br/><span class="subtle">29.4 MiB · 1,020 files</span></td><td>The gioui.org set with gioui.org/shader 1.0.9, go-text/typesetting 0.3.5 and its pinned modules. The Gio test example is in Testing/Go.</td><td>Interactive graphics, custom drawing and layout, interfaces with nonstandard controls.</td></tr>
+</tbody></table></div></section>
+<section id="native"><h3>Rust and native builds</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>Rust 1.100.1</strong><br/><span class="subtle">908.3 MiB · 213 files</span></td><td>rustc, Cargo, rustdoc, rustfmt and Clippy. Includes the standard library for x86_64-pc-windows-gnu. Additional crates are stored in Data/Incoming/Rust.</td><td>Native CLI, compute modules, libraries and system applications. GUI, asynchronous execution and storage are added through project dependencies.</td></tr>
+<tr><td><strong>LLVM-MinGW 20261202</strong><br/><span class="subtle">718.2 MiB · 9,070 files</span></td><td>Clang, Clang++, LLD, LLDB, clangd, clang-format, clang-tidy, llvm-ar, llvm-objdump, llvm-cov, llvm-profdata and Windows resource tools. The distribution contains x86_64, i686, AArch64 and ARMv7 target directories.</td><td>C/C++ builds, ABI diagnostics, debugging, formatting, coverage and Windows resources. Gateway's distribution target is Windows x64.</td></tr>
+<tr><td><strong>CMake 4.5.0</strong><br/><span class="subtle">142.9 MiB · 9,116 files</span></td><td>cmake, CMake GUI, CTest, CPack, modules and documentation.</td><td>Configure native projects, manage tests and package artifacts.</td></tr>
+<tr><td><strong>Ninja 1.13.2</strong><br/><span class="subtle">0.6 MiB · 2 files</span></td><td>Standalone ninja.exe.</td><td>Execute build graphs prepared by CMake or the project.</td></tr>
+</tbody></table></div></section>
+<section id="windows"><h3>.NET and Windows automation</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>.NET SDK 10.0.404</strong><br/><span class="subtle">864.5 MiB · 5,584 files</span></td><td>MSBuild, Roslyn, NuGet, F# tools and vstest. Includes .NET Runtime, ASP.NET Core Runtime and Windows Desktop Runtime 10.0.15, reference packs and local C#, web, WPF, WinForms and MCP server templates.</td><td>Console and desktop .NET applications, ASP.NET Core APIs and websites. Project NuGet dependencies are specified separately.</td></tr>
+<tr><td><strong>PowerShell 7.7.0</strong><br/><span class="subtle">256.1 MiB · 811 files</span></td><td>Portable PowerShell 7 and PSReadLine, PSResourceGet, PowerShellGet, PackageManagement, ThreadJob, CimCmdlets and Microsoft.PowerShell.Archive modules.</td><td>Windows automation, build scripts, file operations, diagnostics and package management.</td></tr>
+</tbody></table></div></section>
+<section id="python"><h3>Python and web services</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>Python 3.15.2</strong><br/><span class="subtle">43.4 MiB · 1,450 files</span></td><td>python.exe, pythonw.exe, standard library and pip 26.2.2.</td><td>Automation scripts, file processing, CLI and an environment for included libraries.</td></tr>
+<tr><td><strong>Flask 3.1.3</strong><br/><span class="subtle">3.1 MiB · 226 files</span></td><td>Flask 3.1.3, Werkzeug 3.1.9, Jinja2 3.1.6, MarkupSafe 3.0.4, Waitress 3.0.2, Click 8.5.1, Blinker 1.9.0, ItsDangerous 2.2.0 and Colorama 0.4.6.</td><td>HTML forms, server-side rendering, small HTTP services and WSGI execution.</td></tr>
+<tr><td><strong>Python Web 0.165.1</strong><br/><span class="subtle">110.7 MiB · 1,755 files</span></td><td>FastAPI 0.165.1, Uvicorn 0.55.0, Starlette 1.10.0, Pydantic 2.14.4, pydantic-core 2.50.5, AnyIO 4.16.0, HTTPX 0.29.0, HTTPCore 1.0.9, h11 0.16.0 and OpenTelemetry API 1.45.3. Also includes NumPy 2.5.5, Pillow 13.0.0, DuckDB 2.0.1 and Greenlet 3.5.6.</td><td>Asynchronous JSON APIs, input validation, HTTP clients, image and array processing, and local tabular data analysis.</td></tr>
+<tr><td><strong>Python Quality 9.0.2</strong><br/><span class="subtle">5.9 MiB · 486 files</span></td><td>pytest 9.0.2, Pluggy 1.6.0, Pygments 2.20.0, Packaging 25.0, Iniconfig 2.3.0 and Run-pytest.py. Ruff is separately included in the manual tool set.</td><td>Automated Python tests, fixtures, plugin configuration and diagnostic output.</td></tr>
+<tr><td><strong>PHP 8.5.13</strong><br/><span class="subtle">98.2 MiB · 78 files</span></td><td>PHP CLI, FastCGI, phpdbg and PHAR. Includes PDO MySQL/PostgreSQL/SQLite, MySQLi, cURL, OpenSSL, Mbstring, Intl, GD, ZIP, Sodium, FFI and other DLLs from ext/.</td><td>PHP sites, form handlers, local scripts, SQL access and common hosting tasks.</td></tr>
+</tbody></table></div></section>
+<section id="web"><h3>Web interfaces and browser tests</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>Node.js 26.13.1</strong><br/><span class="subtle">107.9 MiB · 1,939 files</span></td><td>Node.js, npm 11.20.0, npx and Windows launch commands.</td><td>JavaScript in the CLI and on servers, project scripts and npm dependency management.</td></tr>
+<tr><td><strong>TypeScript 5.8.3</strong><br/><span class="subtle">21.8 MiB · 131 files</span></td><td>tsc, tsserver, compiler API and standard library declarations.</td><td>JS/TS typing, TypeScript CLI, tsconfig.json checks and editor integration. The TypeScript Web template is in Templates.</td></tr>
+<tr><td><strong>React 19.3.1</strong><br/><span class="subtle">7.9 MiB · 85 files</span></td><td>React 19.3.1, React DOM 19.3.1 and Scheduler 0.28.0 in local node_modules.</td><td>Interactive client interfaces with state. The project itself defines build and dependency resolution.</td></tr>
+<tr><td><strong>HTMX 2.0.11</strong><br/><span class="subtle">0.9 MiB · 35 files</span></td><td>HTMX 2.0.11 in ESM, CommonJS and ready-to-use browser script formats. Extensions include SSE, WebSocket, preload and response-targets.</td><td>Server-rendered HTML fragments, interactive forms and page updates. Suitable for Go, Flask, ASP.NET Core and PHP.</td></tr>
+<tr><td><strong>Playwright 1.65.3</strong><br/><span class="subtle">854.2 MiB · 826 files</span></td><td>Python Playwright 1.65.3, Chromium 159.0.8154.6 and Chromium Headless Shell, both revision 1255, plus FFmpeg revision 1013. Browser files are stored in Browsers/.</td><td>Browser test scenarios, screenshots, web form tests and Chromium UI regression testing.</td></tr>
+</tbody></table></div></section>
+<section id="data"><h3>Databases and local analytics</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>SQLite 3.54.1</strong><br/><span class="subtle">29.7 MiB · 10 files</span></td><td>SQLite CLI and DLL, C amalgamation, headers, sqldiff, sqlite3_analyzer and sqlite3_rsync.</td><td>Embedded local SQL storage, database file diagnostics and comparison, and integration through C or the project driver.</td></tr>
+<tr><td><strong>DuckDB 2.0.1</strong><br/><span class="subtle">568.4 MiB · 40 files</span></td><td>DuckDB CLI, DLL, C headers, import library and static libraries for MinGW and Microsoft Visual C++. Static packages include Parquet, JSON and ICU libraries.</td><td>Local SQL computation, CSV/Parquet import and aggregation, tabular analytics from Python and C API integration.</td></tr>
+<tr><td><strong>PostgreSQL 19.0</strong><br/><span class="subtle">195.2 MiB · 4,491 files</span></td><td>postgres server, psql client, initdb, pg_ctl, pg_dump, pg_restore, pg_basebackup, pgbench and pg_trgm, pgcrypto, hstore, postgres_fdw and btree_gin modules.</td><td>Server relational databases, backup and restoration, search and migrations. The project determines driver versions.</td></tr>
+<tr><td><strong>MySQL 9.7.4.1</strong><br/><span class="subtle">537.0 MiB · 277 files</span></td><td>mysqld server, mysql client, mysqladmin, mysqlcheck, mysqldump, mysqlbinlog and mysqlimport.</td><td>Local MySQL instances, PHP/PDO and Go application development, database import, export and diagnostics.</td></tr>
+</tbody></table></div></section>
+<section id="ops"><h3>Engineering utilities</h3><div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Tasks</th></tr></thead><tbody>
+<tr><td><strong>Graphviz 16.1.2</strong><br/><span class="subtle">20.5 MiB · 304 files</span></td><td>dot, neato, fdp, sfdp, circo, twopi, osage and graph processing utilities.</td><td>Architecture diagrams, dependency graphs, and visualization of states and relationships.</td></tr>
+<tr><td><strong>Zstandard 1.6.0</strong><br/><span class="subtle">4.2 MiB · 31 files</span></td><td>zstd.exe, C headers and dynamic and static library variants.</td><td>File and stream compression, artifact packaging and embedding in native applications.</td></tr>
+</tbody></table></div></section></section>
+<section id="profiles">
+<h2>23 development profiles, P03-R1</h2>
+<p>The required base for 14 profiles is present in active packages. Seven use included sources and require import. A static website has a template; packaging uses a manual tool. Add-ons are shown in each row. Building a specific project requires dependency checks and native execution.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Profile and task</th><th scope="col">Base components</th><th scope="col">Base status</th></tr></thead><tbody>
+<tr><td><code>go-cli</code><br/>CLI, system utilities, protocols and local services.</td><td>Go 1.27.4<details><summary>Profile add-ons</summary><p>golang.org/x/sys 0.50.0, golang.org/x/net 0.63.0, golang.org/x/crypto 0.59.0, golang.org/x/text 0.44.0, golang.org/x/sync 0.25.0, golang.org/x/term 0.48.0, lukechampine.com/blake3 1.4.1, go.etcd.io/bbolt 1.5.0</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>go-desktop</code><br/>Windows desktop panels and forms with Fairy.</td><td>Go 1.27.4, Fairy 0.1.35<details><summary>Profile add-ons</summary><p>golang.org/x/image 0.48.0, golang.org/x/text 0.44.0, go.etcd.io/bbolt 1.5.0, modernc.org/sqlite 1.64.0</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>go-graphics</code><br/>Go interfaces with complex graphics and custom layout.</td><td>Go 1.27.4, Gio UI 0.10.3<details><summary>Profile add-ons</summary><p>golang.org/x/image 0.48.0, golang.org/x/text 0.44.0, go.etcd.io/bbolt 1.5.0</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>go-web</code><br/>HTTP API and server-side HTML templates, optionally HTMX and SQL.</td><td>Go 1.27.4<details><summary>Profile add-ons</summary><p>HTMX 2.0.11, modernc.org/sqlite 1.64.0, github.com/jackc/pgx/v5 5.13.0, PostgreSQL 19.0, github.com/go-sql-driver/mysql 1.11.0, MySQL 9.7.4.1, Playwright 1.65.3</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>go-kv</code><br/>Settings, journals and small transactional registries.</td><td>Go 1.27.4<br/>P03 sources: go.etcd.io/bbolt 1.5.0<details><summary>Profile add-ons</summary><p>lukechampine.com/blake3 1.4.1, github.com/klauspost/compress 1.20.1</p></details></td><td>Source import required</td></tr>
+<tr><td><code>go-sql</code><br/>Local SQL storage in Go using the modernc.org/sqlite driver.</td><td>Go 1.27.4<br/>P03 sources: modernc.org/sqlite 1.64.0, modernc.org/libc 1.80.1, modernc.org/mathutil 1.7.1, modernc.org/memory 1.12.1<details><summary>Profile add-ons</summary><p>SQLite 3.54.1</p></details></td><td>Source import required</td></tr>
+<tr><td><code>go-indexed</code><br/>Indexed KV data and identifier sets using Pebble and Roaring64.</td><td>Go 1.27.4<br/>P03 sources: github.com/cockroachdb/pebble/v2 2.1.7, github.com/RoaringBitmap/roaring/v2 2.32.1<details><summary>Profile add-ons</summary><p>github.com/klauspost/compress 1.20.1, lukechampine.com/blake3 1.4.1</p></details></td><td>Source import required</td></tr>
+<tr><td><code>server-postgres</code><br/>Server applications with PostgreSQL and the pgx driver for Go.</td><td>Go 1.27.4, PostgreSQL 19.0<br/>P03 sources: github.com/jackc/pgx/v5 5.13.0<details><summary>Profile add-ons</summary><p>golang.org/x/crypto 0.59.0, golang.org/x/sync 0.25.0</p></details></td><td>Source import required</td></tr>
+<tr><td><code>analytics</code><br/>SQL over local tables, CSV and Parquet with DuckDB.</td><td>DuckDB 2.0.1<details><summary>Profile add-ons</summary><p>CPython 3.15.2, duckdb 2.0.1, Go 1.27.4, LLVM-MinGW UCRT 20261202</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>rust-native</code><br/>System programs, compute modules and native CLI.</td><td>Rust 1.100.1, LLVM-MinGW UCRT 20261202<details><summary>Profile add-ons</summary><p>serde 1.0.229, serde_json 1.0.154, tokio 1.54.1, rayon 1.12.0, windows-sys 0.61.2, redb 5.0.1</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>rust-desktop</code><br/>Rust graphical applications with egui/eframe, Glow and the Windows API.</td><td>Rust 1.100.1, LLVM-MinGW UCRT 20261202<br/>P03 sources: egui / eframe 0.38.0, glow 0.17.0, windows-sys 0.61.2, windows 0.62.2, accesskit 0.25.2<details><summary>Profile add-ons</summary><p>redb 5.0.1, rusqlite 0.43.0, libsqlite3-sys 0.40.0, serde 1.0.229, serde_json 1.0.154</p></details></td><td>Source import required</td></tr>
+<tr><td><code>rust-sql</code><br/>Embedded SQLite for Rust with rusqlite and libsqlite3-sys.</td><td>Rust 1.100.1, LLVM-MinGW UCRT 20261202<br/>P03 sources: rusqlite 0.43.0, libsqlite3-sys 0.40.0<details><summary>Profile add-ons</summary><p>SQLite 3.54.1</p></details></td><td>Source import required</td></tr>
+<tr><td><code>rust-kv</code><br/>Embedded transactional KV storage in Rust with redb.</td><td>Rust 1.100.1<br/>P03 sources: redb 5.0.1<details><summary>Profile add-ons</summary><p>serde 1.0.229, serde_json 1.0.154</p></details></td><td>Source import required</td></tr>
+<tr><td><code>python-data</code><br/>Automation, arrays, images and tabular data processing.</td><td>CPython 3.15.2<details><summary>Profile add-ons</summary><p>numpy 2.5.5, pillow 13.0.0, duckdb 2.0.1, httpx 0.29.0, pytest 9.0.2, Ruff 0.17.6</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>python-web</code><br/>HTML server, templates and forms with Flask.</td><td>CPython 3.15.2, Flask 3.1.3<details><summary>Profile add-ons</summary><p>HTMX 2.0.11, Playwright 1.65.3, pytest 9.0.2</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>python-api</code><br/>Asynchronous JSON APIs with FastAPI, Pydantic and Uvicorn.</td><td>CPython 3.15.2, FastAPI 0.165.1, Uvicorn 0.55.0, pydantic 2.14.4<details><summary>Profile add-ons</summary><p>httpx 0.29.0, pytest 9.0.2, Ruff 0.17.6</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>php-hosting</code><br/>PHP websites, forms and MySQL connections through PDO.</td><td>PHP 8.5.13<details><summary>Profile add-ons</summary><p>MySQL 9.7.4.1, HTMX 2.0.11, Playwright 1.65.3</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>static-web</code><br/>Static HTML/CSS/JS sites. Includes a local template and packaging.</td><td>Static HTML/CSS/JS template<details><summary>Profile add-ons</summary><p>HTMX 2.0.11, Playwright 1.65.3</p></details></td><td>Template included</td></tr>
+<tr><td><code>react-ui</code><br/>TypeScript/React interfaces with client-side state.</td><td>Node.js 26.13.1, TypeScript 5.8.3, React 19.3.1, React DOM 19.3.1, Scheduler 0.28.0<details><summary>Profile add-ons</summary><p>Playwright 1.65.3</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>dotnet-desktop</code><br/>C# utilities, WPF and WinForms.</td><td>.NET SDK 10.0.404<details><summary>Profile add-ons</summary><p>PowerShell 7.7.0</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>windows-automation</code><br/>PowerShell scripts and Windows automation.</td><td>PowerShell 7.7.0<details><summary>Profile add-ons</summary><p>.NET SDK 10.0.404</p></details></td><td>Base in the active set</td></tr>
+<tr><td><code>native-cpp</code><br/>Native C/C++ builds using LLVM-MinGW, CMake and Ninja.</td><td>LLVM-MinGW UCRT 20261202, CMake 4.5.0, Ninja 1.13.2</td><td>Base in the active set</td></tr>
+<tr><td><code>archive</code><br/>Packaging and compression with 7-Zip Extra and Zstandard.</td><td>7-Zip Extra 26.06<details><summary>Profile add-ons</summary><p>Zstandard CLI 1.6.0, github.com/klauspost/compress 1.20.1</p></details></td><td>Manual attachment</td></tr>
+</tbody></table></div></section>
+<section id="incoming">
+<h2>Manual tools and source archives</h2>
+<p>Standalone utilities can be run from their directories. PortableGit is provided as an original distribution for separate deployment.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Version and path</th><th scope="col">Scenario</th></tr></thead><tbody>
+<tr><td>7-Zip Extra</td><td>26.06 · <code>Tools/7-Zip/26.06</code></td><td>Standalone 7za.exe for creating and extracting archives.</td></tr>
+<tr><td>Ruff</td><td>0.17.6 · <code>Tools/Ruff/0.17.6</code></td><td>Python linter and formatter.</td></tr>
+<tr><td>PortableGit</td><td>2.56.1 · <code>Data/Incoming/PortableGit-2.56.1-64-bit.7z.exe</code></td><td>Git distribution. Separate deployment is required first.</td></tr>
+</tbody></table></div><h3>Sources for additional profiles</h3>
+<p>55 Go archives and 143 Rust archives are stored in <code>Data/Incoming</code>. To use them, import the required versions into the project environment, pin dependencies and verify Go Modules or Cargo resolution. Separate SHA-256 checks against the manifest passed for all 198 files.</p>
+<ul>
+<li><strong>Go.</strong> bbolt, Pebble, Roaring64, modernc.org/sqlite, pgx, MySQL Driver, klauspost/compress, BLAKE3 and golang.org/x modules for platform integration, networking, cryptography, images and localization.</li>
+<li><strong>Rust.</strong> egui/eframe and related graphics dependencies, Glow, winit, AccessKit, Windows API, Rust SQLite and redb, Tokio, Rayon, Serde and serde_json.</li>
+</ul>
+<details><summary>Go · 55 archives</summary><div class="table-wrap"><table><thead><tr><th scope="col">File in Data/Incoming/Go</th><th scope="col">Bytes</th></tr></thead><tbody>
+<tr><td><code>compress-1.20.1.zip</code></td><td>39 650 130</td></tr>
+<tr><td><code>filippo.io_edwards25519__v1.2.0.zip</code></td><td>56 057</td></tr>
+<tr><td><code>github.com_beorn7_perks__v1.0.1.zip</code></td><td>14 678</td></tr>
+<tr><td><code>github.com_bits-and-blooms_bitset__v1.24.4.zip</code></td><td>104 238</td></tr>
+<tr><td><code>github.com_cespare_xxhash_v2__v2.2.0.zip</code></td><td>17 183</td></tr>
+<tr><td><code>github.com_cockroachdb_crlib__v0.0.0-20241112164430-1264a2edc35b.zip</code></td><td>53 451</td></tr>
+<tr><td><code>github.com_cockroachdb_errors__v1.11.3.zip</code></td><td>380 936</td></tr>
+<tr><td><code>github.com_cockroachdb_logtags__v0.0.0-20230118201751-21c54148d20b.zip</code></td><td>12 209</td></tr>
+<tr><td><code>github.com_cockroachdb_redact__v1.1.5.zip</code></td><td>72 408</td></tr>
+<tr><td><code>github.com_cockroachdb_swiss__v0.0.0-20260820225851-333444432258.zip</code></td><td>55 744</td></tr>
+<tr><td><code>github.com_cockroachdb_tokenbucket__v0.0.0-20230807174530-cc333fc44b06.zip</code></td><td>9 253</td></tr>
+<tr><td><code>github.com_dustin_go-humanize__v1.1.0.zip</code></td><td>37 052</td></tr>
+<tr><td><code>github.com_getsentry_sentry-go__v0.27.0.zip</code></td><td>246 864</td></tr>
+<tr><td><code>github.com_go-sql-driver_mysql__v1.11.0.zip</code></td><td>233 360</td></tr>
+<tr><td><code>github.com_gogo_protobuf__v1.3.2.zip</code></td><td>2 700 673</td></tr>
+<tr><td><code>github.com_golang_protobuf__v1.5.3.zip</code></td><td>207 048</td></tr>
+<tr><td><code>github.com_golang_snappy__v0.0.5-0.20231225225746-43d5d4cd4e0e.zip</code></td><td>81 019</td></tr>
+<tr><td><code>github.com_google_uuid__v1.6.0.zip</code></td><td>31 981</td></tr>
+<tr><td><code>github.com_jackc_pgpassfile__v1.0.0.zip</code></td><td>4 375</td></tr>
+<tr><td><code>github.com_jackc_pgservicefile__v0.0.0-20240606120523-5a60cdf6a761.zip</code></td><td>4 880</td></tr>
+<tr><td><code>github.com_jackc_pgx_v5__v5.13.0.zip</code></td><td>819 704</td></tr>
+<tr><td><code>github.com_jackc_puddle_v2__v2.2.3.zip</code></td><td>25 528</td></tr>
+<tr><td><code>github.com_klauspost_cpuid_v2__v2.0.9.zip</code></td><td>351 398</td></tr>
+<tr><td><code>github.com_kr_pretty__v0.3.1.zip</code></td><td>13 388</td></tr>
+<tr><td><code>github.com_kr_text__v0.2.0.zip</code></td><td>12 607</td></tr>
+<tr><td><code>github.com_mattn_go-isatty__v0.0.24.zip</code></td><td>9 005</td></tr>
+<tr><td><code>github.com_matttproud_golang_protobuf_extensions__v1.0.4.zip</code></td><td>45 223</td></tr>
+<tr><td><code>github.com_minio_minlz__v1.0.1-0.20250507153514-87eb42fe8882.zip</code></td><td>14 458 580</td></tr>
+<tr><td><code>github.com_ncruces_go-strftime__v1.1.0.zip</code></td><td>16 025</td></tr>
+<tr><td><code>github.com_pkg_errors__v0.9.1.zip</code></td><td>17 866</td></tr>
+<tr><td><code>github.com_prometheus_client_golang__v1.16.0.zip</code></td><td>343 324</td></tr>
+<tr><td><code>github.com_prometheus_client_model__v0.3.0.zip</code></td><td>18 571</td></tr>
+<tr><td><code>github.com_prometheus_common__v0.42.0.zip</code></td><td>188 514</td></tr>
+<tr><td><code>github.com_RaduBerinde_axisds__v0.1.0.zip</code></td><td>25 714</td></tr>
+<tr><td><code>github.com_RaduBerinde_btreemap__v0.0.0-20250419174037-3d62b7205d54.zip</code></td><td>23 977</td></tr>
+<tr><td><code>github.com_remyoudompheng_bigfft__v0.0.0-20230129092748-24d4a6f8daec.zip</code></td><td>20 779</td></tr>
+<tr><td><code>github.com_rogpeppe_go-internal__v1.9.0.zip</code></td><td>210 263</td></tr>
+<tr><td><code>go.etcd.io_bbolt__v1.5.0.zip</code></td><td>255 081</td></tr>
+<tr><td><code>golang.org_x_crypto__crypto-0.59.0.zip</code></td><td>2 293 337</td></tr>
+<tr><td><code>golang.org_x_exp__v0.0.0-20230626212559-97b1e661b5df.zip</code></td><td>449 600</td></tr>
+<tr><td><code>golang.org_x_image__image-0.48.0.zip</code></td><td>5 209 263</td></tr>
+<tr><td><code>golang.org_x_net__net-0.63.0.zip</code></td><td>1 797 755</td></tr>
+<tr><td><code>golang.org_x_sync__sync-0.25.0.zip</code></td><td>25 996</td></tr>
+<tr><td><code>golang.org_x_sys__v0.49.0.zip</code></td><td>2 115 196</td></tr>
+<tr><td><code>golang.org_x_sys__v0.50.0.zip</code></td><td>2 120 584</td></tr>
+<tr><td><code>golang.org_x_term__v0.48.0.zip</code></td><td>22 601</td></tr>
+<tr><td><code>golang.org_x_text__text-0.44.0.zip</code></td><td>6 936 906</td></tr>
+<tr><td><code>google.golang.org_protobuf__v1.33.0.zip</code></td><td>1 813 552</td></tr>
+<tr><td><code>lukechampine.com_blake3__v1.4.1.zip</code></td><td>55 344</td></tr>
+<tr><td><code>modernc.org_libc__v1.80.1.zip</code></td><td>19 000 604</td></tr>
+<tr><td><code>modernc.org_mathutil__v1.7.1.zip</code></td><td>133 068</td></tr>
+<tr><td><code>modernc.org_memory__v1.12.1.zip</code></td><td>44 915</td></tr>
+<tr><td><code>modernc.org_sqlite__v1.64.0.zip</code></td><td>24 425 835</td></tr>
+<tr><td><code>pebble-2.1.7.zip</code></td><td>6 103 156</td></tr>
+<tr><td><code>roaring-2.32.1.zip</code></td><td>142 068 411</td></tr>
+</tbody></table></div></details>
+<details><summary>Rust · 143 archives</summary><div class="table-wrap"><table><thead><tr><th scope="col">File in Data/Incoming/Rust</th><th scope="col">Bytes</th></tr></thead><tbody>
+<tr><td><code>accesskit-0.25.2.crate</code></td><td>41 312</td></tr>
+<tr><td><code>adler2-2.0.1.crate</code></td><td>13 366</td></tr>
+<tr><td><code>ahash-0.8.12.crate</code></td><td>43 413</td></tr>
+<tr><td><code>arboard-3.7.0.crate</code></td><td>54 873</td></tr>
+<tr><td><code>arrayvec-0.7.8.crate</code></td><td>33 260</td></tr>
+<tr><td><code>autocfg-1.5.1.crate</code></td><td>18 911</td></tr>
+<tr><td><code>bitflags-2.13.2.crate</code></td><td>51 678</td></tr>
+<tr><td><code>bytemuck-1.25.2.crate</code></td><td>54 075</td></tr>
+<tr><td><code>bytemuck_derive-1.12.1.crate</code></td><td>26 509</td></tr>
+<tr><td><code>byteorder-lite-0.1.0.crate</code></td><td>15 909</td></tr>
+<tr><td><code>cc-1.11.2.crate</code></td><td>150 699</td></tr>
+<tr><td><code>cfg-if-1.0.5.crate</code></td><td>9 578</td></tr>
+<tr><td><code>cfg_aliases-0.2.2.crate</code></td><td>6 527</td></tr>
+<tr><td><code>clipboard-win-5.4.3.crate</code></td><td>21 245</td></tr>
+<tr><td><code>color-0.3.3.crate</code></td><td>75 273</td></tr>
+<tr><td><code>crc32fast-1.5.5.crate</code></td><td>57 364</td></tr>
+<tr><td><code>crossbeam-deque-0.8.6.crate</code></td><td>22 471</td></tr>
+<tr><td><code>crossbeam-epoch-0.9.18.crate</code></td><td>46 875</td></tr>
+<tr><td><code>crossbeam-utils-0.8.21.crate</code></td><td>42 691</td></tr>
+<tr><td><code>cursor-icon-1.2.0.crate</code></td><td>14 267</td></tr>
+<tr><td><code>document-features-0.2.12.crate</code></td><td>14 739</td></tr>
+<tr><td><code>dpi-0.1.2.crate</code></td><td>14 812</td></tr>
+<tr><td><code>egui-0.38.0.zip</code></td><td>4 243 347</td></tr>
+<tr><td><code>either-1.19.0.crate</code></td><td>22 501</td></tr>
+<tr><td><code>error-code-3.4.0.crate</code></td><td>8 964</td></tr>
+<tr><td><code>euclid-0.22.14.crate</code></td><td>88 222</td></tr>
+<tr><td><code>fallible-iterator-0.3.0.crate</code></td><td>19 639</td></tr>
+<tr><td><code>fallible-streaming-iterator-0.1.9.crate</code></td><td>9 249</td></tr>
+<tr><td><code>fdeflate-0.3.7.crate</code></td><td>27 188</td></tr>
+<tr><td><code>fearless_simd-1.2.0.crate</code></td><td>462 824</td></tr>
+<tr><td><code>fearless_simd_macros-0.1.0.crate</code></td><td>13 935</td></tr>
+<tr><td><code>find-msvc-tools-0.1.15.crate</code></td><td>31 634</td></tr>
+<tr><td><code>flate2-1.1.9.crate</code></td><td>82 745</td></tr>
+<tr><td><code>foldhash-0.2.0.crate</code></td><td>23 329</td></tr>
+<tr><td><code>font-types-0.12.7.crate</code></td><td>33 312</td></tr>
+<tr><td><code>fontique-0.13.0.crate</code></td><td>63 255</td></tr>
+<tr><td><code>gl_generator-0.14.0.crate</code></td><td>22 330</td></tr>
+<tr><td><code>glifo-0.5.0.crate</code></td><td>59 237</td></tr>
+<tr><td><code>glow-0.17.0.crate</code></td><td>165 357</td></tr>
+<tr><td><code>glutin-0.32.3.crate</code></td><td>73 773</td></tr>
+<tr><td><code>glutin-winit-0.5.0.crate</code></td><td>6 076</td></tr>
+<tr><td><code>glutin_egl_sys-0.7.1.crate</code></td><td>7 530</td></tr>
+<tr><td><code>glutin_wgl_sys-0.6.1.crate</code></td><td>5 567</td></tr>
+<tr><td><code>guillotiere-0.7.0.crate</code></td><td>19 983</td></tr>
+<tr><td><code>harfrust-0.15.0.crate</code></td><td>356 317</td></tr>
+<tr><td><code>hashbrown-0.17.1.crate</code></td><td>155 512</td></tr>
+<tr><td><code>hashlink-0.12.2.crate</code></td><td>33 361</td></tr>
+<tr><td><code>image-0.25.10.crate</code></td><td>303 647</td></tr>
+<tr><td><code>itertools-0.15.0.crate</code></td><td>164 131</td></tr>
+<tr><td><code>itoa-1.0.19.crate</code></td><td>16 014</td></tr>
+<tr><td><code>khronos_api-3.1.0.crate</code></td><td>599 718</td></tr>
+<tr><td><code>kurbo-0.13.1.crate</code></td><td>169 000</td></tr>
+<tr><td><code>libloading-0.8.9.crate</code></td><td>30 222</td></tr>
+<tr><td><code>libsqlite3-sys-0.40.0.crate</code></td><td>2 759 453</td></tr>
+<tr><td><code>linebender_resource_handle-0.1.1.crate</code></td><td>10 920</td></tr>
+<tr><td><code>litrs-1.0.1.crate</code></td><td>47 449</td></tr>
+<tr><td><code>lock_api-0.4.14.crate</code></td><td>29 249</td></tr>
+<tr><td><code>log-0.4.35.crate</code></td><td>54 093</td></tr>
+<tr><td><code>memchr-2.8.3.crate</code></td><td>99 165</td></tr>
+<tr><td><code>memmap2-0.9.12.crate</code></td><td>39 123</td></tr>
+<tr><td><code>miniz_oxide-0.8.9.crate</code></td><td>67 132</td></tr>
+<tr><td><code>mio-1.2.4.crate</code></td><td>110 437</td></tr>
+<tr><td><code>moxcms-0.8.1.crate</code></td><td>188 252</td></tr>
+<tr><td><code>nohash-hasher-0.2.0.crate</code></td><td>8 051</td></tr>
+<tr><td><code>num-traits-0.2.19.crate</code></td><td>51 631</td></tr>
+<tr><td><code>once_cell-1.21.4.crate</code></td><td>35 010</td></tr>
+<tr><td><code>parking_lot-0.12.5.crate</code></td><td>46 735</td></tr>
+<tr><td><code>parking_lot_core-0.9.12.crate</code></td><td>34 110</td></tr>
+<tr><td><code>parlance-0.1.1.crate</code></td><td>28 010</td></tr>
+<tr><td><code>peniko-0.6.1.crate</code></td><td>21 265</td></tr>
+<tr><td><code>pin-project-lite-0.2.19.crate</code></td><td>33 860</td></tr>
+<tr><td><code>pkg-config-0.3.34.crate</code></td><td>21 370</td></tr>
+<tr><td><code>png-0.18.1.crate</code></td><td>125 800</td></tr>
+<tr><td><code>poll-promise-0.3.0.crate</code></td><td>18 973</td></tr>
+<tr><td><code>polycool-0.4.0.crate</code></td><td>22 738</td></tr>
+<tr><td><code>proc-macro2-1.0.107.crate</code></td><td>59 588</td></tr>
+<tr><td><code>profiling-1.0.18.crate</code></td><td>11 931</td></tr>
+<tr><td><code>pxfm-0.1.30.crate</code></td><td>879 463</td></tr>
+<tr><td><code>quote-1.0.47.crate</code></td><td>31 622</td></tr>
+<tr><td><code>raw-window-handle-0.6.2.crate</code></td><td>20 234</td></tr>
+<tr><td><code>rayon-1.12.0.crate</code></td><td>183 391</td></tr>
+<tr><td><code>rayon-core-1.13.0.crate</code></td><td>73 151</td></tr>
+<tr><td><code>read-fonts-0.46.0.crate</code></td><td>920 708</td></tr>
+<tr><td><code>redb-5.0.1.crate</code></td><td>458 883</td></tr>
+<tr><td><code>rusqlite-0.43.0.crate</code></td><td>184 812</td></tr>
+<tr><td><code>scopeguard-1.2.0.crate</code></td><td>11 619</td></tr>
+<tr><td><code>self_cell-1.3.0.crate</code></td><td>23 869</td></tr>
+<tr><td><code>serde-1.0.229.crate</code></td><td>83 669</td></tr>
+<tr><td><code>serde_core-1.0.229.crate</code></td><td>63 100</td></tr>
+<tr><td><code>serde_derive-1.0.229.crate</code></td><td>59 864</td></tr>
+<tr><td><code>serde_json-1.0.154.crate</code></td><td>158 079</td></tr>
+<tr><td><code>shlex-2.0.1.crate</code></td><td>19 332</td></tr>
+<tr><td><code>simd-adler32-0.3.10.crate</code></td><td>18 760</td></tr>
+<tr><td><code>skrifa-0.49.0.crate</code></td><td>349 449</td></tr>
+<tr><td><code>smallvec-1.16.6.crate</code></td><td>34 956</td></tr>
+<tr><td><code>smol_str-0.2.2.crate</code></td><td>15 840</td></tr>
+<tr><td><code>socket2-0.6.5.crate</code></td><td>60 031</td></tr>
+<tr><td><code>stable_deref_trait-1.2.1.crate</code></td><td>8 186</td></tr>
+<tr><td><code>static_assertions-1.1.0.crate</code></td><td>18 480</td></tr>
+<tr><td><code>syn-2.0.119.crate</code></td><td>307 407</td></tr>
+<tr><td><code>syn-3.0.10.crate</code></td><td>314 214</td></tr>
+<tr><td><code>synstructure-0.14.0.crate</code></td><td>19 010</td></tr>
+<tr><td><code>sys-locale-0.3.2.crate</code></td><td>15 072</td></tr>
+<tr><td><code>thiserror-2.0.21.crate</code></td><td>29 021</td></tr>
+<tr><td><code>thiserror-impl-2.0.21.crate</code></td><td>21 637</td></tr>
+<tr><td><code>tokio-1.54.1.crate</code></td><td>983 384</td></tr>
+<tr><td><code>tokio-macros-2.7.2.crate</code></td><td>16 081</td></tr>
+<tr><td><code>tracing-0.1.44.crate</code></td><td>463 135</td></tr>
+<tr><td><code>tracing-core-0.1.36.crate</code></td><td>63 967</td></tr>
+<tr><td><code>unicode-general-category-1.1.0.crate</code></td><td>36 486</td></tr>
+<tr><td><code>unicode-ident-1.0.27.crate</code></td><td>48 807</td></tr>
+<tr><td><code>unicode-properties-0.1.5.crate</code></td><td>40 636</td></tr>
+<tr><td><code>unicode-script-0.5.9.crate</code></td><td>48 814</td></tr>
+<tr><td><code>unicode-segmentation-1.13.3.crate</code></td><td>112 325</td></tr>
+<tr><td><code>uuid-1.29.3.crate</code></td><td>70 392</td></tr>
+<tr><td><code>vcpkg-0.2.15.crate</code></td><td>228 735</td></tr>
+<tr><td><code>vello_common-0.4.0.crate</code></td><td>147 256</td></tr>
+<tr><td><code>vello_cpu-0.4.0.crate</code></td><td>132 188</td></tr>
+<tr><td><code>version_check-0.9.5.crate</code></td><td>15 554</td></tr>
+<tr><td><code>web-time-1.1.0.crate</code></td><td>18 026</td></tr>
+<tr><td><code>windows-0.62.2.crate</code></td><td>9 360 572</td></tr>
+<tr><td><code>windows-collections-0.3.2.crate</code></td><td>13 510</td></tr>
+<tr><td><code>windows-core-0.62.2.crate</code></td><td>36 932</td></tr>
+<tr><td><code>windows-future-0.3.2.crate</code></td><td>17 944</td></tr>
+<tr><td><code>windows-implement-0.60.2.crate</code></td><td>15 325</td></tr>
+<tr><td><code>windows-interface-0.59.3.crate</code></td><td>11 809</td></tr>
+<tr><td><code>windows-link-0.2.1.crate</code></td><td>6 133</td></tr>
+<tr><td><code>windows-numerics-0.3.1.crate</code></td><td>9 772</td></tr>
+<tr><td><code>windows-result-0.4.1.crate</code></td><td>13 381</td></tr>
+<tr><td><code>windows-strings-0.5.1.crate</code></td><td>13 966</td></tr>
+<tr><td><code>windows-sys-0.52.0.crate</code></td><td>2 576 877</td></tr>
+<tr><td><code>windows-sys-0.61.2.crate</code></td><td>2 517 186</td></tr>
+<tr><td><code>windows-targets-0.52.6.crate</code></td><td>6 403</td></tr>
+<tr><td><code>windows-threading-0.2.1.crate</code></td><td>9 686</td></tr>
+<tr><td><code>windows_x86_64_gnu-0.52.6.crate</code></td><td>836 363</td></tr>
+<tr><td><code>winit-0.30.13.crate</code></td><td>605 180</td></tr>
+<tr><td><code>xml-rs-0.8.29.crate</code></td><td>52 816</td></tr>
+<tr><td><code>yoke-0.8.4.crate</code></td><td>33 270</td></tr>
+<tr><td><code>yoke-derive-0.8.4.crate</code></td><td>15 054</td></tr>
+<tr><td><code>zerocopy-0.8.63.crate</code></td><td>333 272</td></tr>
+<tr><td><code>zerofrom-0.1.8.crate</code></td><td>6 156</td></tr>
+<tr><td><code>zerofrom-derive-0.1.8.crate</code></td><td>8 834</td></tr>
+<tr><td><code>zmij-1.0.23.crate</code></td><td>28 612</td></tr>
+</tbody></table></div></details></section>
+<section id="gateway">
+<h2>Using the package in Gateway</h2>
+<ul>
+<li>In Gateway, the Tools section displays versions, integrity and static suitability of the local package. Through MCP, Gateway provides recommended profile information.</li>
+<li>For an explicitly selected project, Gateway performs Go builds, TypeScript type checks and packaging of finished static sites. Static Web and TypeScript Web templates are in Templates; Fairy and Gio test examples are in Testing/Go.</li>
+<li>Runtimes, compilers and library profiles are used through the project's own commands. Python tests, browser runs, SQL servers and Rust/C/C++ compilation use the corresponding tools from the tables.</li>
+</ul>
+<p class="subtle">Inventory basis: DevKit.json, active package manifests, file trees, Python and npm metadata and the P03-R1 registry. The Gateway environment is described in Technology Stack and Project Record.</p>
+</section>
+</main>
+</body>
+</html>

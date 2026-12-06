@@ -1,0 +1,120 @@
+{
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "sample_budget_per_package": 2097152,
+  "packages": [
+    {
+      "id": "fairy",
+      "version": "0.1.35",
+      "files": 288,
+      "logical_bytes": 2979381,
+      "sample_bytes": 2096960
+    },
+    {
+      "id": "gio",
+      "version": "0.10.3",
+      "files": 1020,
+      "logical_bytes": 30737273,
+      "sample_bytes": 2097093
+    },
+    {
+      "id": "go",
+      "version": "1.27.4",
+      "files": 15660,
+      "logical_bytes": 247362842,
+      "sample_bytes": 2096642
+    },
+    {
+      "id": "node",
+      "version": "26.13.1",
+      "files": 1939,
+      "logical_bytes": 112902325,
+      "sample_bytes": 2096817
+    },
+    {
+      "id": "typescript",
+      "version": "5.8.3",
+      "files": 131,
+      "logical_bytes": 22868077,
+      "sample_bytes": 2096689
+    },
+    {
+      "id": "python",
+      "version": "3.15.2",
+      "files": 1450,
+      "logical_bytes": 45382537,
+      "sample_bytes": 2096833
+    },
+    {
+      "id": "cmake",
+      "version": "4.5.0",
+      "files": 9116,
+      "logical_bytes": 148728089,
+      "sample_bytes": 2096841
+    },
+    {
+      "id": "ninja",
+      "version": "1.13.2",
+      "files": 2,
+      "logical_bytes": 603850,
+      "sample_bytes": 603850
+    }
+  ],
+  "measurements": [
+    {
+      "format": "zip_deflate",
+      "level": 3,
+      "bytes": 5590438,
+      "compress_seconds": 0.2827994810000405,
+      "decode_verify_seconds": 0.08204249299996036
+    },
+    {
+      "format": "zip_deflate",
+      "level": 9,
+      "bytes": 5237577,
+      "compress_seconds": 2.0764470379999693,
+      "decode_verify_seconds": 0.08194231499999205
+    },
+    {
+      "format": "tar_zstd",
+      "level": 3,
+      "window_log": 23,
+      "bytes": 4864465,
+      "compress_seconds": 0.16702516399999467,
+      "decode_verify_seconds": 0.1341178119999995
+    },
+    {
+      "format": "tar_zstd",
+      "level": 9,
+      "window_log": 23,
+      "bytes": 4526677,
+      "compress_seconds": 0.4658917040000006,
+      "decode_verify_seconds": 0.05438013000002684
+    },
+    {
+      "format": "tar_zstd",
+      "level": 19,
+      "window_log": 23,
+      "bytes": 4203946,
+      "compress_seconds": 9.636230205000004,
+      "decode_verify_seconds": 0.08925158600004579
+    },
+    {
+      "format": "tar_zstd",
+      "level": 22,
+      "window_log": 23,
+      "bytes": 4200296,
+      "compress_seconds": 12.262341067000023,
+      "decode_verify_seconds": 0.13127531100002443
+    }
+  ],
+  "dedup": {
+    "files": 29606,
+    "unique_files": 28571,
+    "logical_bytes": 611564374,
+    "unique_bytes": 602291028,
+    "saved_bytes": 9273346
+  },
+  "sample_files": 597,
+  "sample_bytes": 15281725,
+  "tar_bytes": 15759360
+}

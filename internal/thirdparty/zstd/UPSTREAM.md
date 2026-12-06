@@ -1,0 +1,1 @@
+Pure Go decoder from Go 1.27.4 src/internal/zstd, BSD license. DevKit ZIP method 93 uses it without an external runtime. Dictionary support remains unavailable. The local frame parser accepts advertised windows up to 32 MiB and rejects larger windows before allocating history.

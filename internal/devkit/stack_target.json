@@ -1,0 +1,1021 @@
+{
+  "schema": 1,
+  "revision": "P03-R1",
+  "devkit_version": "0.6.0",
+  "platform": "windows-amd64",
+  "policy": "Рекомендации, не полномочия. Существующий стек не заменять. Выбирать минимальный достаточный профиль. Не активировать и не скачивать автоматически. Наличие файлов не означает квалификацию.",
+  "components": [
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "version": "4.5.0",
+      "kind": "pack",
+      "pack_id": "cmake"
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET SDK",
+      "version": "10.0.404",
+      "kind": "pack",
+      "pack_id": "dotnet"
+    },
+    {
+      "id": "fairy",
+      "name": "Fairy",
+      "version": "0.1.35",
+      "kind": "pack",
+      "pack_id": "fairy"
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "version": "3.1.3",
+      "kind": "pack",
+      "pack_id": "flask"
+    },
+    {
+      "id": "gio",
+      "name": "Gio UI",
+      "version": "0.10.3",
+      "kind": "pack",
+      "pack_id": "gio"
+    },
+    {
+      "id": "git",
+      "name": "PortableGit",
+      "version": "2.56.1",
+      "kind": "pack",
+      "pack_id": "git"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "version": "1.27.4",
+      "kind": "pack",
+      "pack_id": "go"
+    },
+    {
+      "id": "graphviz",
+      "name": "Graphviz",
+      "version": "16.1.2",
+      "kind": "pack",
+      "pack_id": "graphviz"
+    },
+    {
+      "id": "mingw",
+      "name": "LLVM-MinGW UCRT",
+      "version": "20261202",
+      "kind": "pack",
+      "pack_id": "mingw"
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "version": "1.13.2",
+      "kind": "pack",
+      "pack_id": "ninja"
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "version": "26.13.1",
+      "kind": "pack",
+      "pack_id": "node"
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "version": "7.7.0",
+      "kind": "pack",
+      "pack_id": "powershell"
+    },
+    {
+      "id": "python",
+      "name": "CPython",
+      "version": "3.15.2",
+      "kind": "pack",
+      "pack_id": "python"
+    },
+    {
+      "id": "python-quality",
+      "name": "pytest",
+      "version": "9.0.2",
+      "kind": "pack",
+      "pack_id": "python-quality"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "version": "1.100.1",
+      "kind": "pack",
+      "pack_id": "rust"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "version": "5.8.3",
+      "kind": "pack",
+      "pack_id": "typescript"
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "version": "8.5.13",
+      "kind": "pack",
+      "pack_id": "php"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "version": "19.0",
+      "kind": "pack",
+      "pack_id": "postgresql"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "version": "9.7.4.1",
+      "kind": "pack",
+      "pack_id": "mysql"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "version": "3.54.1",
+      "kind": "pack",
+      "pack_id": "sqlite"
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "version": "2.0.1",
+      "kind": "pack",
+      "pack_id": "duckdb"
+    },
+    {
+      "id": "zstd",
+      "name": "Zstandard CLI",
+      "version": "1.6.0",
+      "kind": "pack",
+      "pack_id": "zstd"
+    },
+    {
+      "id": "htmx",
+      "name": "HTMX",
+      "version": "2.0.11",
+      "kind": "pack",
+      "pack_id": "htmx"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "version": "19.3.1",
+      "kind": "pack",
+      "pack_id": "react"
+    },
+    {
+      "id": "python-web",
+      "name": "FastAPI",
+      "version": "0.165.1",
+      "kind": "pack",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "version": "1.65.3",
+      "kind": "pack",
+      "pack_id": "playwright"
+    },
+    {
+      "id": "7zip-extra",
+      "name": "7-Zip Extra",
+      "version": "26.06",
+      "kind": "manual"
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "version": "0.17.6",
+      "kind": "manual"
+    },
+    {
+      "id": "go-x-sys",
+      "name": "golang.org/x/sys",
+      "version": "v0.50.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_sys__v0.50.0.zip"
+    },
+    {
+      "id": "go-x-image",
+      "name": "golang.org/x/image",
+      "version": "v0.48.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_image__image-0.48.0.zip"
+    },
+    {
+      "id": "go-x-crypto",
+      "name": "golang.org/x/crypto",
+      "version": "v0.59.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_crypto__crypto-0.59.0.zip"
+    },
+    {
+      "id": "go-x-net",
+      "name": "golang.org/x/net",
+      "version": "v0.63.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_net__net-0.63.0.zip"
+    },
+    {
+      "id": "go-x-text",
+      "name": "golang.org/x/text",
+      "version": "v0.44.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_text__text-0.44.0.zip"
+    },
+    {
+      "id": "go-x-sync",
+      "name": "golang.org/x/sync",
+      "version": "v0.25.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_sync__sync-0.25.0.zip"
+    },
+    {
+      "id": "go-x-term",
+      "name": "golang.org/x/term",
+      "version": "v0.48.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/golang.org_x_term__v0.48.0.zip"
+    },
+    {
+      "id": "go-bbolt",
+      "name": "go.etcd.io/bbolt",
+      "version": "v1.5.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/go.etcd.io_bbolt__v1.5.0.zip"
+    },
+    {
+      "id": "go-pebble",
+      "name": "github.com/cockroachdb/pebble/v2",
+      "version": "v2.1.7",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/pebble-2.1.7.zip",
+      "pack_id": "pebble"
+    },
+    {
+      "id": "go-roaring",
+      "name": "github.com/RoaringBitmap/roaring/v2",
+      "version": "v2.32.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/roaring-2.32.1.zip",
+      "pack_id": "roaring"
+    },
+    {
+      "id": "go-zstd",
+      "name": "github.com/klauspost/compress",
+      "version": "v1.20.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/compress-1.20.1.zip"
+    },
+    {
+      "id": "go-sqlite",
+      "name": "modernc.org/sqlite",
+      "version": "v1.64.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/modernc.org_sqlite__v1.64.0.zip"
+    },
+    {
+      "id": "go-pgx",
+      "name": "github.com/jackc/pgx/v5",
+      "version": "v5.13.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/github.com_jackc_pgx_v5__v5.13.0.zip"
+    },
+    {
+      "id": "go-mysql",
+      "name": "github.com/go-sql-driver/mysql",
+      "version": "v1.11.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/github.com_go-sql-driver_mysql__v1.11.0.zip"
+    },
+    {
+      "id": "go-blake3",
+      "name": "lukechampine.com/blake3",
+      "version": "v1.4.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/lukechampine.com_blake3__v1.4.1.zip"
+    },
+    {
+      "id": "go-sqlite-libc",
+      "name": "modernc.org/libc",
+      "version": "v1.80.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/modernc.org_libc__v1.80.1.zip"
+    },
+    {
+      "id": "go-sqlite-mathutil",
+      "name": "modernc.org/mathutil",
+      "version": "v1.7.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/modernc.org_mathutil__v1.7.1.zip"
+    },
+    {
+      "id": "go-sqlite-memory",
+      "name": "modernc.org/memory",
+      "version": "v1.12.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Go/modernc.org_memory__v1.12.1.zip"
+    },
+    {
+      "id": "rust-egui",
+      "name": "egui / eframe",
+      "version": "0.38.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/egui-0.38.0.zip",
+      "pack_id": "rust-gui"
+    },
+    {
+      "id": "rust-serde",
+      "name": "serde",
+      "version": "1.0.229",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/serde-1.0.229.crate"
+    },
+    {
+      "id": "rust-serde-json",
+      "name": "serde_json",
+      "version": "1.0.154",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/serde_json-1.0.154.crate"
+    },
+    {
+      "id": "rust-tokio",
+      "name": "tokio",
+      "version": "1.54.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/tokio-1.54.1.crate"
+    },
+    {
+      "id": "rust-rayon",
+      "name": "rayon",
+      "version": "1.12.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/rayon-1.12.0.crate"
+    },
+    {
+      "id": "rust-windows-sys",
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/windows-sys-0.61.2.crate"
+    },
+    {
+      "id": "rust-windows",
+      "name": "windows",
+      "version": "0.62.2",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/windows-0.62.2.crate"
+    },
+    {
+      "id": "rust-rusqlite",
+      "name": "rusqlite",
+      "version": "0.43.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/rusqlite-0.43.0.crate"
+    },
+    {
+      "id": "rust-redb",
+      "name": "redb",
+      "version": "5.0.1",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/redb-5.0.1.crate"
+    },
+    {
+      "id": "rust-glow",
+      "name": "glow",
+      "version": "0.17.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/glow-0.17.0.crate"
+    },
+    {
+      "id": "rust-accesskit",
+      "name": "accesskit",
+      "version": "0.25.2",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/accesskit-0.25.2.crate"
+    },
+    {
+      "id": "rust-libsqlite",
+      "name": "libsqlite3-sys",
+      "version": "0.40.0",
+      "kind": "source",
+      "source_path": "Data/Incoming/Rust/libsqlite3-sys-0.40.0.crate"
+    },
+    {
+      "id": "py-pydantic",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-pydantic-core",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-starlette",
+      "name": "starlette",
+      "version": "1.10.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-anyio",
+      "name": "anyio",
+      "version": "4.16.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-typing-extensions",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-typing-inspection",
+      "name": "typing_inspection",
+      "version": "0.4.5",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-annotated-doc",
+      "name": "annotated_doc",
+      "version": "0.0.7",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-annotated-types",
+      "name": "annotated_types",
+      "version": "0.8.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-opentelemetry-api",
+      "name": "opentelemetry_api",
+      "version": "1.45.3",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-idna",
+      "name": "idna",
+      "version": "3.20",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-h11",
+      "name": "h11",
+      "version": "0.16.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-greenlet",
+      "name": "greenlet",
+      "version": "3.5.6",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-httpx",
+      "name": "httpx",
+      "version": "0.29.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-httpcore",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-certifi",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-numpy",
+      "name": "numpy",
+      "version": "2.5.5",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-pillow",
+      "name": "pillow",
+      "version": "13.0.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "py-duckdb",
+      "name": "duckdb",
+      "version": "2.0.1",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "sqlite-vec",
+      "name": "sqlite-vec",
+      "version": "v0.1.9",
+      "kind": "candidate"
+    },
+    {
+      "id": "uvicorn",
+      "name": "Uvicorn",
+      "version": "0.55.0",
+      "kind": "bundled",
+      "pack_id": "python-web"
+    },
+    {
+      "id": "react-dom",
+      "name": "React DOM",
+      "version": "19.3.1",
+      "kind": "bundled",
+      "pack_id": "react"
+    },
+    {
+      "id": "scheduler",
+      "name": "Scheduler",
+      "version": "0.28.0",
+      "kind": "bundled",
+      "pack_id": "react"
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "version": "159.0.8154.6",
+      "kind": "bundled",
+      "pack_id": "playwright"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "go-cli",
+      "title": "Go — CLI / системный Core",
+      "condition": "Новый универсальный, системный, сетевой код.",
+      "required": [
+        "go"
+      ],
+      "optional": [
+        "go-x-sys",
+        "go-x-net",
+        "go-x-crypto",
+        "go-x-text",
+        "go-x-sync",
+        "go-x-term",
+        "go-blake3",
+        "go-bbolt"
+      ],
+      "alternatives": [
+        "rust-native",
+        "dotnet-desktop"
+      ],
+      "checks": "Pure Go; GOPROXY=off, go test/vet, CGO=0 где применимо."
+    },
+    {
+      "id": "go-desktop",
+      "title": "Go + Fairy + Layout DSL",
+      "condition": "Новый нативный GUI Windows x64.",
+      "required": [
+        "go",
+        "fairy"
+      ],
+      "optional": [
+        "go-x-image",
+        "go-x-text",
+        "go-bbolt",
+        "go-sqlite"
+      ],
+      "alternatives": [
+        "go-graphics",
+        "dotnet-desktop",
+        "rust-desktop"
+      ],
+      "checks": "DPI/DirectWrite, Unicode, тема, отмена, vendor. Не мигрировать автоматически."
+    },
+    {
+      "id": "go-graphics",
+      "title": "Go + Gio UI",
+      "condition": "Сложное рисование, собственная геометрия, переносимость.",
+      "required": [
+        "go",
+        "gio"
+      ],
+      "optional": [
+        "go-x-image",
+        "go-x-text",
+        "go-bbolt"
+      ],
+      "alternatives": [
+        "go-desktop",
+        "rust-desktop"
+      ],
+      "checks": "Отдельный vendor, GPU/RAM, DPI, Windows. Linux SDK отдельно."
+    },
+    {
+      "id": "go-web",
+      "title": "Go net/http + HTML/CSS",
+      "condition": "Веб-приложение или HTTP API.",
+      "required": [
+        "go"
+      ],
+      "optional": [
+        "htmx",
+        "go-sqlite",
+        "go-pgx",
+        "postgresql",
+        "go-mysql",
+        "mysql",
+        "playwright"
+      ],
+      "alternatives": [
+        "php-hosting",
+        "python-api",
+        "python-web"
+      ],
+      "checks": "Стандартные шаблоны, TLS/таймауты, выбор одной БД по задаче."
+    },
+    {
+      "id": "go-kv",
+      "title": "Go + bbolt",
+      "condition": "Настройки, реестры, небольшие локальные KV.",
+      "required": [
+        "go",
+        "go-bbolt"
+      ],
+      "optional": [
+        "go-blake3",
+        "go-zstd"
+      ],
+      "alternatives": [
+        "go-sql",
+        "go-indexed"
+      ],
+      "checks": "Транзакции, миграции, блокировки, восстановление."
+    },
+    {
+      "id": "go-sql",
+      "title": "Go + SQLite Pure Go",
+      "condition": "Локальные связи, SQL, полнотекстовый поиск.",
+      "required": [
+        "go",
+        "go-sqlite",
+        "go-sqlite-libc",
+        "go-sqlite-mathutil",
+        "go-sqlite-memory"
+      ],
+      "optional": [
+        "sqlite"
+      ],
+      "alternatives": [
+        "go-kv",
+        "go-indexed",
+        "server-postgres"
+      ],
+      "checks": "FTS5/R*Tree/Geopoly/JSONB проверять на выбранном движке; без CGO."
+    },
+    {
+      "id": "go-indexed",
+      "title": "Go + Pebble + Roaring64",
+      "condition": "Крупные индексируемые KV и множества ID.",
+      "required": [
+        "go",
+        "go-pebble",
+        "go-roaring"
+      ],
+      "optional": [
+        "go-zstd",
+        "go-blake3"
+      ],
+      "alternatives": [
+        "go-kv",
+        "go-sql",
+        "analytics"
+      ],
+      "checks": "Bloom, batch, восстановление индекса, память/диск; не SQL."
+    },
+    {
+      "id": "server-postgres",
+      "title": "Go + PostgreSQL + pgx",
+      "condition": "Сложная серверная реляционная модель и конкуренция.",
+      "required": [
+        "go",
+        "postgresql",
+        "go-pgx"
+      ],
+      "optional": [
+        "go-x-crypto",
+        "go-x-sync"
+      ],
+      "alternatives": [
+        "go-sql",
+        "php-hosting"
+      ],
+      "checks": "Управляемый процесс, JSONB/GIN/FTS по необходимости, backup."
+    },
+    {
+      "id": "analytics",
+      "title": "DuckDB + SQL / Parquet",
+      "condition": "Локальная аналитика, агрегаты, CSV/Parquet.",
+      "required": [
+        "duckdb"
+      ],
+      "optional": [
+        "python",
+        "py-duckdb",
+        "go",
+        "mingw"
+      ],
+      "alternatives": [
+        "go-sql",
+        "go-indexed"
+      ],
+      "checks": "Не OLTP, лимиты памяти/threads/spill, ABI C API; отдельный Go-мост не квалифицирован."
+    },
+    {
+      "id": "rust-native",
+      "title": "Rust — самостоятельное приложение / исполнитель",
+      "condition": "Нативные вычисления, когда доказана необходимость.",
+      "required": [
+        "rust",
+        "mingw"
+      ],
+      "optional": [
+        "rust-serde",
+        "rust-serde-json",
+        "rust-tokio",
+        "rust-rayon",
+        "rust-windows-sys",
+        "rust-redb"
+      ],
+      "alternatives": [
+        "go-cli"
+      ],
+      "checks": "Cargo offline/locked; минимальные features, ABI, отмена и ресурсы."
+    },
+    {
+      "id": "rust-desktop",
+      "title": "Rust + egui/eframe + Glow",
+      "condition": "Самостоятельное Rust GUI; не замена рабочего Go GUI.",
+      "required": [
+        "rust",
+        "mingw",
+        "rust-egui",
+        "rust-glow",
+        "rust-windows-sys",
+        "rust-windows",
+        "rust-accesskit"
+      ],
+      "optional": [
+        "rust-redb",
+        "rust-rusqlite",
+        "rust-libsqlite",
+        "rust-serde",
+        "rust-serde-json"
+      ],
+      "alternatives": [
+        "go-desktop",
+        "go-graphics"
+      ],
+      "checks": "default-features=false; glow/default_fonts/clipboard/system_fonts. Windows OpenGL, DPI."
+    },
+    {
+      "id": "rust-sql",
+      "title": "Rust + rusqlite",
+      "condition": "Транзакционные локальные SQL-данные.",
+      "required": [
+        "rust",
+        "mingw",
+        "rust-rusqlite",
+        "rust-libsqlite"
+      ],
+      "optional": [
+        "sqlite"
+      ],
+      "alternatives": [
+        "rust-kv",
+        "go-sql"
+      ],
+      "checks": "default-features=false; cache/bundled/backup/functions; проверить SQLite функции."
+    },
+    {
+      "id": "rust-kv",
+      "title": "Rust + redb",
+      "condition": "Локальный транзакционный KV без SQL.",
+      "required": [
+        "rust",
+        "rust-redb"
+      ],
+      "optional": [
+        "rust-serde",
+        "rust-serde-json"
+      ],
+      "alternatives": [
+        "rust-sql"
+      ],
+      "checks": "Проверить формат, миграции, восстановление."
+    },
+    {
+      "id": "python-data",
+      "title": "Python — обработка данных",
+      "condition": "Автоматизация, данные, изображения и тесты.",
+      "required": [
+        "python"
+      ],
+      "optional": [
+        "py-numpy",
+        "py-pillow",
+        "py-duckdb",
+        "py-httpx",
+        "python-quality",
+        "ruff"
+      ],
+      "alternatives": [
+        "analytics",
+        "go-cli"
+      ],
+      "checks": "Локальные wheels, Windows-импорты, pytest/Ruff, ограничение ресурсов."
+    },
+    {
+      "id": "python-web",
+      "title": "Python + Flask",
+      "condition": "Простой HTML/WSGI backend.",
+      "required": [
+        "python",
+        "flask"
+      ],
+      "optional": [
+        "htmx",
+        "playwright",
+        "python-quality"
+      ],
+      "alternatives": [
+        "python-api",
+        "go-web",
+        "php-hosting"
+      ],
+      "checks": "Локальные зависимости, Waitress после квалификации; проверка WSGI."
+    },
+    {
+      "id": "python-api",
+      "title": "Python + FastAPI + Uvicorn",
+      "condition": "JSON API с валидацией и async I/O.",
+      "required": [
+        "python",
+        "python-web",
+        "uvicorn",
+        "py-pydantic"
+      ],
+      "optional": [
+        "py-httpx",
+        "python-quality",
+        "ruff"
+      ],
+      "alternatives": [
+        "python-web",
+        "go-web"
+      ],
+      "checks": "Нативные импорты, контракты, shutdown, локальный wheelhouse."
+    },
+    {
+      "id": "php-hosting",
+      "title": "PHP + PDO + MySQL",
+      "condition": "Shared hosting, формы, сайты и веб-приложения.",
+      "required": [
+        "php"
+      ],
+      "optional": [
+        "mysql",
+        "htmx",
+        "playwright"
+      ],
+      "alternatives": [
+        "go-web",
+        "python-web"
+      ],
+      "checks": "Проверить PHP/PDO хостинга, UTF-8, ввод, TLS; локальная MySQL по необходимости."
+    },
+    {
+      "id": "static-web",
+      "title": "HTML/CSS/JS",
+      "condition": "Статический сайт, простой интерфейс без обязательного JS.",
+      "required": [],
+      "optional": [
+        "htmx",
+        "playwright"
+      ],
+      "alternatives": [
+        "go-web",
+        "react-ui"
+      ],
+      "checks": "Не вводить backend/npm без задачи; проверка браузера и доступности."
+    },
+    {
+      "id": "react-ui",
+      "title": "TypeScript + React",
+      "condition": "Сложное интерактивное клиентское состояние.",
+      "required": [
+        "node",
+        "typescript",
+        "react",
+        "react-dom",
+        "scheduler"
+      ],
+      "optional": [
+        "playwright"
+      ],
+      "alternatives": [
+        "static-web",
+        "go-web"
+      ],
+      "checks": "Без обязательного Vite/Next; lockfile и офлайн-сборка; API backend отдельно."
+    },
+    {
+      "id": "dotnet-desktop",
+      "title": "C# + .NET + WPF / WinForms",
+      "condition": "Самостоятельная Windows-утилита или .NET-приложение.",
+      "required": [
+        "dotnet"
+      ],
+      "optional": [
+        "powershell"
+      ],
+      "alternatives": [
+        "go-desktop"
+      ],
+      "checks": "WPF для сложного UI, WinForms для простых форм; self-contained publish, локальный NuGet."
+    },
+    {
+      "id": "windows-automation",
+      "title": "PowerShell + .cmd при необходимости",
+      "condition": "Windows-автоматизация, диагностика, сценарии.",
+      "required": [
+        "powershell"
+      ],
+      "optional": [
+        "dotnet"
+      ],
+      "alternatives": [
+        "go-cli",
+        "dotnet-desktop"
+      ],
+      "checks": "PS5.1 совместимость; PS7 portable; фиксированные аргументы, отмена, коды выхода."
+    },
+    {
+      "id": "native-cpp",
+      "title": "LLVM-MinGW + CMake + Ninja",
+      "condition": "Сборка нативных исполнителей C/C++.",
+      "required": [
+        "mingw",
+        "cmake",
+        "ninja"
+      ],
+      "optional": [],
+      "alternatives": [
+        "rust-native"
+      ],
+      "checks": "UCRT/GNU ABI, DLL, лицензии, bounded resources."
+    },
+    {
+      "id": "archive",
+      "title": "7-Zip Extra / Zstandard",
+      "condition": "Транспорт, упаковка и сжатие.",
+      "required": [
+        "7zip-extra"
+      ],
+      "optional": [
+        "zstd",
+        "go-zstd"
+      ],
+      "alternatives": [
+        "go-cli"
+      ],
+      "checks": "Лимиты распаковки, проверка путей/хешей, ручное применение."
+    }
+  ]
+}

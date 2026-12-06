@@ -1,0 +1,79 @@
+//go:build windows && amd64
+
+// Real Gio SDK acquisition/compilation probe; not production GUI.
+package main
+
+import (
+	"fmt"
+	"image"
+	"image/color"
+	"os"
+
+	"gioui.org/app"
+	"gioui.org/font/gofont"
+	"gioui.org/io/key"
+	"gioui.org/io/system"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/clip"
+	"gioui.org/op/paint"
+	"gioui.org/text"
+	"gioui.org/widget"
+	"gioui.org/widget/material"
+)
+
+func theme() *material.Theme {
+	t := material.NewTheme()
+	t.Shaper = text.NewShaper(text.NoSystemFonts(), text.WithCollection(gofont.Collection()))
+	return t
+}
+func scene(gtx layout.Context, t *material.Theme, b *widget.Clickable, count int) {
+	paint.FillShape(gtx.Ops, color.NRGBA{R: 12, G: 38, B: 60, A: 255}, clip.Rect(image.Rectangle{Max: gtx.Constraints.Max}).Op())
+	layout.UniformInset(12).Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			l := material.Label(t, 13, fmt.Sprintf("AI DevKit · Ёё Йй · %d", count))
+			l.Color = color.NRGBA{R: 240, G: 248, B: 255, A: 255}
+			return l.Layout(gtx)
+		}), layout.Rigid(material.Button(t, b, "Проверить ввод").Layout))
+	})
+}
+func native() error {
+	w := new(app.Window)
+	w.Option(app.Title("AI DevKit — Gio SDK"), app.Size(720, 420))
+	var ops op.Ops
+	var b widget.Clickable
+	var t *material.Theme
+	count := 0
+	for {
+		switch e := w.Event().(type) {
+		case app.DestroyEvent:
+			return e.Err
+		case app.FrameEvent:
+			if t == nil {
+				t = theme()
+			}
+			gtx := app.NewContext(&ops, e)
+			for b.Clicked(gtx) {
+				count++
+			}
+			scene(gtx, t, &b, count)
+			e.Frame(gtx.Ops)
+		case *app.ClosingEvent:
+			_ = e // standard close handling; no additional process
+		}
+	}
+}
+func main() {
+	go func() {
+		if e := native(); e != nil {
+			fmt.Fprintln(os.Stderr, e)
+			os.Exit(1)
+		}
+		os.Exit(0)
+	}()
+	app.Main()
+}
+
+// Keep the window-action package in the sealed vendor graph used by layout.
+var _ = system.ActionClose
+var _ = key.FocusCmd{}

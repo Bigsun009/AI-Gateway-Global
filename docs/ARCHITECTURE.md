@@ -1,6 +1,6 @@
 # Architecture and development status
 
-Baseline: M3.14.27. The source is not yet published in this repository.
+Baseline: M3.14.27. The full source snapshot is published as an English localization preview; native Windows acceptance remains outstanding.
 
 AI-Gateway (Global) is intended to orchestrate local models and provide controlled development tools to external agents. It is not a model package builder, nor a replacement for the external chat interface.
 
@@ -39,3 +39,5 @@ Runtime registration is not native execution qualification. Model process consum
 Discover → identify → verify package and runtime identity → qualify through controlled trials → record measured model/runtime profiles → plan placement → obtain Core resource grants → load a managed runtime → execute the agent task → measure and update the profile → retain or release resources under a safe policy.
 
 If a complete model set cannot fit safely, schedule sequential waves with confirmed resource release between them.
+
+For the detailed engineering record, see [Project Record](<Project Record.md>) and [Technology Stack](<Technology Stack.html>).

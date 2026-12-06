@@ -1,0 +1,43 @@
+{
+  "file": "AI-DevKit-0.5.3-Full.zip",
+  "bytes": 1105587834,
+  "sha256": "3ed40de9e2b549b5fc0c43008a3aadfe028b6044a78bc89332fee3688777011f",
+  "parts": [
+    {
+      "file": "AI-DevKit-0.5.3-Full.zip.001",
+      "bytes": 199229440,
+      "sha256": "33d554aa0d90b6ad22e9d5674e7a4d2ab567c7fcf32625ea6b5910e0bf1127f4",
+      "transfer_file": "AI-DevKit-0.5.3-Transfer-01.zip"
+    },
+    {
+      "file": "AI-DevKit-0.5.3-Full.zip.002",
+      "bytes": 199229440,
+      "sha256": "c68080b07b8e52fceec24685fb299a5f79867e9a4eb4d8a839b841c5a939842b",
+      "transfer_file": "AI-DevKit-0.5.3-Transfer-02.zip"
+    },
+    {
+      "file": "AI-DevKit-0.5.3-Full.zip.003",
+      "bytes": 199229440,
+      "sha256": "315e27e6a9a3daf0b6fb102b23ab9c5654e92c658cd96be6de0155e41ae88a80",
+      "transfer_file": "AI-DevKit-0.5.3-Transfer-03.zip"
+    },
+    {
+      "file": "AI-DevKit-0.5.3-Full.zip.004",
+      "bytes": 199229440,
+      "sha256": "598fb0e33061067a0fd1c07fe0017d3aa99b4c0d326bac9bdff7e6fd88a9578f",
+      "transfer_file": "AI-DevKit-0.5.3-Transfer-04.zip"
+    },
+    {
+      "file": "AI-DevKit-0.5.3-Full.zip.005",
+      "bytes": 199229440,
+      "sha256": "f4f3f76ca978b1d9a4371f79fcce3f97363b4b5af92b2cea0feb77c4ef900629",
+      "transfer_file": "AI-DevKit-0.5.3-Transfer-05.zip"
+    },
+    {
+      "file": "AI-DevKit-0.5.3-Full.zip.006",
+      "bytes": 109440634,
+      "sha256": "de650d829f6d2fc2c34a120db61f714733cec55ebf6a3740dde68f1c6cc0daa3",
+      "transfer_file": "AI-DevKit-0.5.3-Transfer-06.zip"
+    }
+  ]
+}

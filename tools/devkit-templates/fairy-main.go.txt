@@ -1,0 +1,27 @@
+//go:build windows && amd64
+
+// SDK qualification probe only; not a Lernaxis GUI or a layout implementation.
+package main
+
+import (
+	"fmt"
+	"github.com/myparsleycat/fairy"
+	"log"
+)
+
+func main() {
+	count := 0
+	if err := fairy.Run(fairy.Options{
+		Title: "AI DevKit — Fairy: проверка SDK", Width: 720, Height: 420,
+		View: func(cx *fairy.Cx) *fairy.El {
+			return fairy.Col(
+				fairy.Text("Проверка мелкого текста · Ёё · Йй · 0123456789").FontSize(12),
+				fairy.Text("AI DevKit — окно, текст, кнопка").FontSize(14),
+				fairy.Text(fmt.Sprintf("Нажатий: %d", count)).FontSize(16),
+				fairy.Text("Проверить ввод").PadXY(14, 6).Radius(6).Fill(fairy.Hex(0x325c71)).Color(fairy.Hex(0xffffff)).OnClick(func() { count++ }),
+			).WFull().HFull().Center().Gap(12)
+		},
+	}); err != nil {
+		log.Fatal(err)
+	}
+}

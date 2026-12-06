@@ -2,8 +2,8 @@
 
 The roadmap describes planned engineering work, not a release schedule.
 
-1. Complete English localization and source provenance, dependency notice and privacy review.
-2. Publish the reviewed source snapshot with reproducible build instructions.
+1. Complete remaining English localization of backend messages, diagnostics, code comments and catalog descriptions; retain multilingual recognition and Unicode tests.
+2. Maintain the published M3.14.27 source preview, verify native Windows behavior and reproducible offline builds; promote to a fully localized release only after acceptance.
 3. Qualify actual model runtimes and record measured memory and performance profiles.
 4. Integrate atomic resource grants and managed runtime lifecycle.
 5. Support multi-model residency and safe sequential execution waves.

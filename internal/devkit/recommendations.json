@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "minimal-stack",
+      "profiles": [],
+      "condition": "Новый проект или изменение архитектуры",
+      "recommendation": "Выбирайте минимальный достаточный стек; существующий рабочий стек не заменяйте без измеряемой причины.",
+      "exception": "Новые зависимости оправданы требованиями, а не популярностью.",
+      "checks": "Зафиксировать ADR, версии, лицензии; проверить offline-сборку.",
+      "sources": [
+        "https://blog.jetbrains.com/go/2025/11/10/go-language-trends-ecosystem-2025/",
+        "https://www.infoq.com/articles/pull-based-migration/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "offline-build",
+      "profiles": [],
+      "condition": "Любая сборка",
+      "recommendation": "Фиксируйте версии и транзитивные зависимости; используйте vendor/lockfile и локальные артефакты.",
+      "exception": "Отдельное получение обновлений только по разрешению.",
+      "checks": "Чистая offline-сборка; контроль хешей; откат.",
+      "sources": [
+        "https://www.infoq.com/news/2026/05/pip-261-dependency-cooldowns/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "bounded-io",
+      "profiles": [],
+      "condition": "Внешний ввод, длительные операции, параллелизм",
+      "recommendation": "Ограничьте размеры входов, очереди, таймауты и число исполнителей; передавайте cancellation.",
+      "exception": "Лимиты подбираются измерениями.",
+      "checks": "Тесты отмены, переполнения, гонок и отказов.",
+      "sources": [
+        "https://go.dev/blog/testing-time",
+        "https://go.dev/blog/osroot"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "tests",
+      "profiles": [],
+      "condition": "Изменение кода, исправление ошибки",
+      "recommendation": "Проверяйте контракты, негативные сценарии, миграции и интеграцию реальными тестами.",
+      "exception": "Моки не подтверждают работоспособность внешнего SDK.",
+      "checks": "Регрессионный тест до исправления; реальные сборки; профилирование.",
+      "sources": [
+        "https://www.infoq.com/news/2025/10/testing-distributed-system/",
+        "https://martinfowler.com/articles/tests-as-data.html"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "gui-fairy",
+      "profiles": [
+        "go-gui",
+        "go-gui-gio",
+        "go-gui-fyne"
+      ],
+      "condition": "Новый Windows x64 GUI на Go",
+      "recommendation": "Fairy 0.1.35 + собственный Layout DSL, Core Pure Go; Gio 0.10.3 при особых требованиях к графике или переносимости.",
+      "exception": "Fyne только совместимость существующих проектов; не менять GUI без согласования. Vendor Fairy/Gio изолированы.",
+      "checks": "DPI, Unicode, доступность, темы, скриншоты, отзывчивость и Windows-тесты.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "web-simple",
+      "profiles": [
+        "static-web",
+        "go-web",
+        "php-web"
+      ],
+      "condition": "Контент, формы, простая интерактивность",
+      "recommendation": "Начните с HTML/CSS/JavaScript и серверных шаблонов; HTMX при необходимости.",
+      "exception": "SPA оправдана сложным клиентским состоянием.",
+      "checks": "Проверить браузеры, адаптивность, доступность.",
+      "sources": [
+        "https://github.blog/engineering/architecture-optimization/improving-site-performance-by-shipping-more-css/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "web-react",
+      "profiles": [
+        "frontend-react",
+        "frontend-next",
+        "frontend-vue",
+        "frontend-angular",
+        "frontend-svelte",
+        "frontend-astro"
+      ],
+      "condition": "Сложный интерактивный frontend; не обычный сайт",
+      "recommendation": "React 19.3.1 + React DOM + TypeScript только при потребности в сложном клиентском состоянии. Для обычных сайтов HTML/CSS, JS/HTMX и серверные шаблоны.",
+      "exception": "Vite, Next.js и другие фреймворки не входят в утверждённый базовый P03. Существующий стек сохранять.",
+      "checks": "Проверить lockfile, локальные пакеты, необходимость сборщика и Playwright.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "go-http",
+      "profiles": [
+        "go-web",
+        "go-project"
+      ],
+      "condition": "HTTP API или микросервис на Go",
+      "recommendation": "Начните с net/http; добавляйте маршрутизатор или middleware только для измеримого пробела.",
+      "exception": "Существующий Gin/Fiber не заменять без основания.",
+      "checks": "Таймауты сервера, размер тела, graceful shutdown, тесты.",
+      "sources": [
+        "https://blog.jetbrains.com/go/2025/11/10/go-language-trends-ecosystem-2025/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "modular",
+      "profiles": [
+        "go-web",
+        "python-web",
+        "rust-web",
+        "node-web"
+      ],
+      "condition": "Новый серверный проект",
+      "recommendation": "Модульный монолит до появления потребности в независимом масштабировании или развёртывании.",
+      "exception": "Микросервисы при явных границах ответственности и эксплуатации.",
+      "checks": "Контракты, метрики, трассировка, тесты отказов.",
+      "sources": [
+        "https://www.infoq.com/articles/pull-based-migration/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "pebble-roaring",
+      "profiles": [
+        "go-indexed",
+        "go-project"
+      ],
+      "condition": "Большие локальные индексируемые множества",
+      "recommendation": "Go + Pebble v2.1.7, встроенный Bloom, Roaring64 v2.32.1; Zstd только при выигрыше по измерениям.",
+      "exception": "Не для простых настроек: bbolt v1.5.0. Не подключать, пока исходники не активированы и сборка не квалифицирована.",
+      "checks": "Атомарность основного источника, восстановление индекса, лимиты RAM/диска, офлайн-сборка.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "sqlite",
+      "profiles": [
+        "local-sql",
+        "go-project",
+        "go-web",
+        "python-project",
+        "python-web",
+        "python-django",
+        "php-web"
+      ],
+      "condition": "Локальные реляционные данные",
+      "recommendation": "SQLite 3.54.1; Go modernc.org/sqlite v1.64.0 без CGO после квалификации; FTS5/R*Tree/Geopoly/JSONB только если подтверждены в выбранном драйвере.",
+      "exception": "bbolt для простого транзакционного KV; DuckDB для аналитики, не второй OLTP-движок.",
+      "checks": "Проверить возможности движка, резервирование, целостность, миграции и одновременную запись.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "duckdb",
+      "profiles": [
+        "local-analytics",
+        "go-indexed"
+      ],
+      "condition": "Локальные аналитические SQL-запросы по CSV/Parquet",
+      "recommendation": "DuckDB + Parquet; ограничить память и временный диск.",
+      "exception": "Не выбирать DuckDB для типичного OLTP; не добавлять ради простых bitmap-фильтров.",
+      "checks": "Измерить планы, RAM, spill, параллелизм внутри процесса.",
+      "sources": [
+        "https://duckdb.org/2025/09/16/announcing-duckdb-140",
+        "https://habr.com/ru/articles/955560/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "postgres",
+      "profiles": [
+        "server-sql",
+        "go-web",
+        "python-web",
+        "python-django",
+        "node-web",
+        "rust-web"
+      ],
+      "condition": "Сложные реляционные модели, конкурентные клиенты",
+      "recommendation": "PostgreSQL 19.0 + pgx/v5 для Go; JSONB/GIN/FTS по задаче. Для PHP-хостинга MySQL/PDO.",
+      "exception": "Не запускать серверную СУБД для простой локальной БД. pgvector не входит в базовый комплект.",
+      "checks": "Проверить SQL-драйвер, резервное копирование, миграции, лимиты и завершение управляемого процесса.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "vector",
+      "profiles": [
+        "local-sql",
+        "server-sql",
+        "local-analytics"
+      ],
+      "condition": "Задача семантического поиска",
+      "recommendation": "Сначала FTS5 или точный векторный baseline; sqlite-vec v0.1.9 — кандидат после квалификации.",
+      "exception": "Не считать наличие исходников гарантией доступности расширения. ANN и pgvector только по отдельному согласованию.",
+      "checks": "Измерить recall, latency и память; проверить SQL-функции в конкретном движке.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "approx",
+      "profiles": [
+        "go-indexed",
+        "local-analytics"
+      ],
+      "condition": "Большие потоки метрик",
+      "recommendation": "Roaring для точных множеств, HyperLogLog для приблизительных уникальных; Bloom для вероятностной проверки.",
+      "exception": "HLL не дедупликация, Bloom не доказательство наличия; Pebble имеет собственные фильтры.",
+      "checks": "Измерить погрешность, cardinality и память; Zstd только по измерениям.",
+      "sources": [
+        "https://habr.com/ru/articles/1045282/"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "dotnet-lts",
+      "profiles": [
+        "dotnet-project",
+        "dotnet-web",
+        "dotnet-gui"
+      ],
+      "condition": "Новый C# / .NET проект",
+      "recommendation": "Использовать .NET 10 LTS SDK, локальный NuGet feed, lockfile и self-contained publish для целевой ОС. ASP.NET Core для сервера, WPF для Windows GUI.",
+      "exception": "Не менять существующий target framework автоматически. Native AOT только после проверки совместимости; WinForms сохранять по требованиям.",
+      "checks": "Проверить offline restore/build/test/publish, наличие runtime packs, лицензии и отсутствие зависимости от глобального SDK.",
+      "sources": [
+        "https://dotnet.microsoft.com/en-us/platform/support/policy",
+        "https://dotnet.microsoft.com/en-us/download/dotnet/10.0"
+      ],
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "powershell-controlled",
+      "profiles": [
+        "powershell"
+      ],
+      "condition": "Windows-автоматизация",
+      "recommendation": "PowerShell 5.1 для совместимости; portable PowerShell 7.7.0 для новых сценариев; .cmd только тонкая обёртка при необходимости.",
+      "exception": "C#/.NET для сложной утилиты; не переносить Core в PowerShell.",
+      "checks": "Фиксированные аргументы, -NoProfile, Unicode, коды возврата, безопасная отмена.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "flask-wsgi",
+      "profiles": [
+        "python-flask"
+      ],
+      "condition": "Простой Python backend с HTML-шаблонами",
+      "recommendation": "Flask 3.1.3 + Jinja + Werkzeug; Waitress только после проверки наличия и работоспособности.",
+      "exception": "Для JSON API с контрактами — FastAPI + Uvicorn; не добавлять второй backend без необходимости.",
+      "checks": "Проверить локальные зависимости, WSGI/ASGI и Windows-импорты.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "go-first",
+      "profiles": [
+        "go-project",
+        "go-web",
+        "go-gui",
+        "go-gui-gio",
+        "go-indexed"
+      ],
+      "condition": "Новый универсальный или системный проект",
+      "recommendation": "Go 1.27.4 — основной код, контроллеры и транспорт. Сначала стандартная библиотека; x/sys, x/net, x/crypto, x/text, x/sync, x/image и x/term по конкретной необходимости.",
+      "exception": "Не заменять уже работающий язык. Rust/C++ или Python подключать только на уровне оправданных исполнителей.",
+      "checks": "GOPROXY=off, GOTOOLCHAIN=local, CGO=0 где применимо; go test, go vet.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "go-bbolt",
+      "profiles": [
+        "go-project",
+        "go-gui",
+        "go-gui-gio",
+        "go-indexed"
+      ],
+      "condition": "Настройки, реестр, локальные транзакционные KV",
+      "recommendation": "Go + bbolt v1.5.0; отдельные пространства ключей, schema version и миграции.",
+      "exception": "Не применять LSM/SQL для простой задачи; Roaring64 только при реальной потребности в индексах.",
+      "checks": "Проверить отказ записи, блокировку, восстановление и ограничение роста.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "rust-gui-glow",
+      "profiles": [
+        "rust-gui",
+        "rust-project"
+      ],
+      "condition": "Самостоятельное GUI-приложение на Rust",
+      "recommendation": "Rust 1.100.1 Windows GNU + egui/eframe 0.38.0; default-features=false, glow, default_fonts, clipboard, system_fonts.",
+      "exception": "WGPU и другие backend не включать. GUI Go не переносить автоматически. Профиль P03 исходный, не активирован.",
+      "checks": "cargo build --offline --locked; Windows OpenGL, DPI, текст и буфер обмена.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "rust-executor",
+      "profiles": [
+        "rust-project",
+        "native"
+      ],
+      "condition": "Нативные вычисления или самостоятельная Rust-программа",
+      "recommendation": "Rust + serde/serde_json; Rayon для измеренной CPU-параллельности, Tokio только для async I/O; windows-sys для Win32.",
+      "exception": "Go Core остаётся управляющим; внутрипроцессный ABI или sidecar по измерениям и квалификации.",
+      "checks": "Проверить ABI, panic boundary, отмену, CPU/RAM и офлайн-сборку.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "rust-data",
+      "profiles": [
+        "rust-project",
+        "rust-gui"
+      ],
+      "condition": "Хранение в самостоятельном Rust-приложении",
+      "recommendation": "redb 5.0.1 для транзакционного KV; rusqlite 0.43.0 для SQL, bundled/cache/backup/functions без default features.",
+      "exception": "Не использовать оба как два основных источника данных. Проверить SQLite features и версию bundled отдельно.",
+      "checks": "cargo --offline --locked; миграции, backup, FTS/JSON по необходимости.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "python-data",
+      "profiles": [
+        "python-project"
+      ],
+      "condition": "Автоматизация, данные, изображения",
+      "recommendation": "CPython 3.15.2 + NumPy/Pillow/DuckDB только по задаче; HTTPX для HTTP, sqlite3 для SQL.",
+      "exception": "Не делать Python обязательным для Go-программы; не подключать тяжёлые ML/Qt фреймворки.",
+      "checks": "Локальный wheelhouse, pytest, Ruff; проверить нативные импорты Windows.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "python-api",
+      "profiles": [
+        "python-web"
+      ],
+      "condition": "Python JSON API и валидация",
+      "recommendation": "FastAPI 0.165.1 + Uvicorn 0.55.0 + Pydantic; HTTPX для исходящих запросов.",
+      "exception": "Flask для простого HTML/WSGI; не добавлять ORM или второй backend без согласования.",
+      "checks": "Проверить offline-установку, API контракты, лимиты запросов и shutdown.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "php-hosting",
+      "profiles": [
+        "php-web"
+      ],
+      "condition": "PHP-сайт и shared hosting",
+      "recommendation": "PHP 8.5.13 NTS x64, HTML/CSS/JS при необходимости, PDO + MySQL при хранении данных.",
+      "exception": "Локальный NTS не гарантирует совпадение серверной конфигурации; JS/Node/React только по необходимости.",
+      "checks": "Проверить PDO, версию сервера, UTF-8, валидацию и публикацию без секретов.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "native-build",
+      "profiles": [
+        "native"
+      ],
+      "condition": "Сборка нативного исполнителя",
+      "recommendation": "LLVM-MinGW UCRT 20261202 + CMake 4.5.0 + Ninja 1.13.2.",
+      "exception": "CGO и C/C++ только на границе исполнителя, если они нужны. Не подменять ABI MSVC/GNU.",
+      "checks": "Проверить разрядность, ABI, runtime DLL, лицензии и offline-сборку.",
+      "sources": [],
+      "reviewed": "2026-12-05"
+    }
+  ]
+}

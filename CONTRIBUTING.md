@@ -1,20 +1,21 @@
-# Contributing to AI-Gateway (Global)
+# Contributing to AI Gateway
 
-This independent personal project prioritizes correctness, reliability, architecture, performance, usability and then speed. There is no guaranteed response time or release schedule.
+AI Gateway is an independently maintained personal open-source project in active development. Contributions are welcome. There is no guaranteed response time or release schedule.
 
 ## Engineering principles
 
-- Keep Core, controllers, executors, transport and storage responsibilities separate. Core owns coordination and resource admission.
-- Preserve portable, self-contained, offline-first deployment. Avoid global services, startup downloads, unbounded logs and unmanaged processes.
-- Do not use internal LLMs for Gateway control decisions.
-- Preserve the public model ID `AI Gateway`, API and MCP compatibility, and safe migration and rollback.
-- Treat measured resource observations and synthetic tests as evidence only for their actual scope.
-- Use English for public documentation, interface text, diagnostics and explanatory comments. Preserve multilingual recognition, Unicode fixtures, stable identifiers and upstream notices.
+Correctness, reliability, architecture, performance, usability, then speed. Prefer small, reviewable changes with reproducible tests. Do not replace working components merely for aesthetic reasons.
 
-## Contributions
+- Keep the existing Core, controller, executor, transport and storage boundaries. Core owns coordination and resource admission.
+- Preserve the portable, self-contained, offline-first deployment model. Do not introduce global services, drivers, startup downloads, unbounded logs or uncontrolled processes.
+- Do not use an internal LLM for the Gateway's own control decisions. Models serve external-agent tasks.
+- Keep the public model ID `AI Gateway`. Preserve API/MCP compatibility, safe migration and rollback.
+- Treat resource observations and synthetic tests as evidence only for their measured scope. Do not label an unqualified runtime or a hypothetical model budget as an execution grant.
+- Use English for public documentation, interface text, diagnostics and explanatory comments. Preserve multilingual input recognition, Unicode fixtures, stable machine-readable identifiers and upstream source notices.
+- Do not include private paths, credentials, actual model files, user projects, build caches or unpublished code from other projects.
 
-Until source publication, issues may be used for design feedback and documentation corrections. Once source is available, submit small, reviewable patches with tests and an explanation of compatibility and security implications. Discuss major architecture changes first.
+## Pull requests
 
-Contribute only material that you authored or are authorized to distribute under the applicable license. Retain original copyright and attribution notices. Never submit model weights, user data, credentials, private paths or unpublished third-party code.
+Discuss major architectural changes before implementation. Explain the problem, the chosen approach, compatibility and security implications, and tests performed. Include regression tests for bug fixes. Keep generated files and unrelated formatting changes out of a focused patch. Use the pinned Go toolchain and verified dependencies. Do not enable hosted CI workflows or publish a release as part of an unrelated change.
 
-Functional improvements and localization are reviewed separately to keep the project maintainable.
+All contributions must be authored by the contributor or otherwise lawfully licensed for submission under the project's applicable license. Retain all original copyright and attribution notices. A contribution does not authorize redistribution of unrelated third-party material.

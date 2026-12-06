@@ -1,53 +1,77 @@
 # AI-Gateway (Global)
 
-Local AI model orchestration and developer tooling for Windows 10/11 x64.
+**Local AI model orchestration and developer tooling for Windows 10/11 x64.**
 
-An independent, maintainer-led open-source personal project. Offline-first, resource-aware and designed for external AI agents.
+Development baseline: `0.3.14.27` (M3.14.27). This is an English localization preview, a public source preview, not a production release. Native Windows acceptance and remaining backend localization are outstanding.
 
-> **Project status:** development preview, milestone M3.14.27 (0.3.14.27). This repository currently contains the public project documentation. Source publication is pending completion of English localization, source provenance and redistribution review. No executable release is available here yet.
+AI Gateway is a personal, independently maintained engineering project. Its goal is to let external AI agents use a single local model endpoint and a controlled software development toolchain, rather than merely generating source code. The public model ID is `AI Gateway`.
 
-## Purpose
-
-AI Gateway aims to give an external AI agent a single local model endpoint and access to a controlled development toolchain, so the agent can produce and test executable software rather than only generate source code.
-
-- Connect local model directories and identify GGUF and OModel packages without modifying the original files.
-- Select suitable models and runtimes for agent tasks; plan RAM and per-device VRAM independently.
-- Support multiple specialized models, including a main model, embeddings and reranking, subject to measured resource availability.
-- Expose a stable OpenAI-compatible model ID, `AI Gateway`, and scoped MCP tools.
-- Connect local SDKs, compilers and testing tools through AI DevKit.
-- Keep the Gateway's own control logic deterministic; no internal LLM is required.
-
-## Architecture
+## Design
 
 | Component | Responsibility |
 | --- | --- |
-| Core | Request analysis, coordination, resource policy, admission and cancellation |
-| Model Gateway | Model identification, runtime catalog, resource planning and API routing |
+| Core | Deterministic request analysis, coordination, resource policy, admission and cancellation |
+| Model Gateway | Model identification, runtime catalog, resource planning and model API routing |
 | Agent Gateway | External agent integration, scoped MCP access and managed workspaces |
-| SDK & Build Gateway | Toolchain discovery, validation and controlled execution |
+| SDK & Build Gateway | Discovery and validation of AI DevKit components and controlled tool execution |
 
-The intended workflow is: user request → external agent → Gateway model orchestration and tool access → source creation → compilation → tests → verified executable.
+The target workflow is: user request → external agent → Gateway model orchestration and tool access → source creation → compilation → tests → verified executable. The last part of this workflow is not yet available end to end.
 
-The desktop application targets Windows 10/11 x64. Linux is a development and cross-compilation host, not a supported desktop distribution.
+## Current capabilities
 
-## Development status
+- OpenAI-compatible API and SSE streaming through configured model backends, optional agent backend, and separate authenticated read-only MCP metadata.
+- Stable public model alias `AI Gateway`; `gateway-chat` remains a hidden compatibility input. Passive route observations are not evidence of physical model execution.
+- Windows desktop HMI built with Fairy. Five themes: original Default, Porcelain, Silver Mist, Graphite and Nordic Slate. The original icon geometry is retained.
+- Local model folder registration, bounded directory scan, GGUF and `.omodel` identification, component metadata and alternative package sets. No package building, extraction or model file modification.
+- Runtime registration and identity verification; registration does not qualify execution. Native managed model launch is not yet implemented.
+- Preliminary, separate RAM and per-GPU VRAM budgets, manual RAM reserve, peak headroom and deterministic wave planning. Actual residency admission requires measured profiles, which are not yet produced.
+- System CPU/RAM, commit, Core process memory and handles, on-demand NVML GPU/VRAM observations. Unknown and stale measurements remain explicit; model process consumption is not attributed to Core.
+- Local AI DevKit catalog, component checks, scoped project access and managed file locations. External agent build/test orchestration is not yet complete.
 
-The M3.14.27 development baseline contains model API routing and streaming, local model inspection, runtime registration, preliminary resource budgeting, deterministic placement planning, system telemetry, and a Fairy-based desktop HMI with five themes.
+No internal LLM is required by the Gateway's control logic. The application does not download components at startup. Target distribution is Windows x64 only; Linux is a development/test host.
 
-Native runtime qualification, measured model passports, managed model lifecycle, simultaneous model residency and end-to-end external-agent build/test orchestration remain in development. A recognized runtime family or an estimated memory budget does not establish that a model can actually be executed.
+## Build and test
 
-The English preview has undergone Go tests and Windows cross-compilation; native Windows and real-agent acceptance remain pending. The complete English source and build instructions will be published after review.
+Requirements for building (not for running the packaged Gateway): Go 1.27.4 and the retained, verified Fairy vendor tree. No automatic dependency downloads or toolchain substitution are required.
+
+From the source root, in Windows PowerShell 5.1:
+
+```powershell
+.\build.ps1 -GoExe 'C:\SDK\Go\bin\go.exe'
+```
+
+On a Linux x64 build host with Go 1.27.4:
+
+```sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOWORK=off CGO_ENABLED=0
+go test -mod=vendor -count=1 ./...
+GOOS=windows GOARCH=amd64 go vet -mod=vendor ./...
+GO_EXE=/path/to/go sh build.sh
+```
+
+The Windows target is `dist/AI Gateway.exe`. The packaged application does not require the Go SDK. Model runtime binaries and AI DevKit are separate, explicitly attached components; they are not silently installed.
 
 ## Documentation
 
-- [Architecture and development status](docs/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Project Record](<docs/Project Record.md>)
+- [Technology Stack](<docs/Technology Stack.html>)
+- [AI DevKit consolidated target stack](<docs/AI DevKit. Consolidated Target Stack.html>)
+- [Functional Concept](<docs/AI Gateway. Functional Concept (IBM Carbon style).html>) (target state)
+- [Overall workflow diagram](<docs/Overall Workflow.png>)
+
+- [Agent connection](<docs/Agent Connection.md>)
+- [Architecture and current status](<docs/Architecture and Status.md>)
+- [English edition development workflow](<docs/Parallel Development.md>)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Third-party notices and publication gates](THIRD_PARTY_NOTICES.md)
+
+## Verification and roadmap
+
+The English preview has passed Go tests on Linux x64, Windows-target Go Vet, Fairy SDK verification and Windows x64 cross-compilation. The native Windows HMI, DPI and runtime behavior have not been tested in this environment. The full English translation of backend reports, diagnostics, documentation and tooling is not complete. The five approved supporting documents are available in English. Multilingual classifier inputs and Unicode test fixtures are intentionally retained.
+
+Next engineering priorities: qualify actual model runtimes, record measured model/runtime passports, integrate atomic resource grants and managed lifecycle, support multi-model residency and waves, then complete external-agent build/test tools and acceptance tests.
 
 ## License
 
-[Apache License 2.0](LICENSE) applies to material published here under that license. Separately licensed dependencies and model runtimes retain their own terms. No model weights, user packages, private settings or private development history are included.
-
-This is an independently maintained personal project, not an official product of any third-party model, runtime or agent provider.
+License for owner-authored AI Gateway code: Apache License, Version 2.0 (SPDX: `Apache-2.0`). Existing third-party licenses and notices remain in effect. The owner confirmed rights to the imported original components; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license does not grant rights to third-party model weights or runtimes.

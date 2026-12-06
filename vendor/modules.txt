@@ -1,0 +1,44 @@
+# github.com/myparsleycat/fairy v0.1.35
+## explicit; go 1.27
+github.com/myparsleycat/fairy
+github.com/myparsleycat/fairy/d3d
+github.com/myparsleycat/fairy/internal/apphost
+github.com/myparsleycat/fairy/internal/clipboard
+github.com/myparsleycat/fairy/internal/clipfmt
+github.com/myparsleycat/fairy/internal/com
+github.com/myparsleycat/fairy/internal/dragdrop
+github.com/myparsleycat/fairy/internal/dwrite
+github.com/myparsleycat/fairy/internal/edit
+github.com/myparsleycat/fairy/internal/embed
+github.com/myparsleycat/fairy/internal/fnvhash
+github.com/myparsleycat/fairy/internal/frameprof
+github.com/myparsleycat/fairy/internal/geom
+github.com/myparsleycat/fairy/internal/gesture
+github.com/myparsleycat/fairy/internal/imagecache
+github.com/myparsleycat/fairy/internal/imaging
+github.com/myparsleycat/fairy/internal/pancursor
+github.com/myparsleycat/fairy/internal/render
+github.com/myparsleycat/fairy/internal/script
+github.com/myparsleycat/fairy/internal/scroll
+github.com/myparsleycat/fairy/internal/spell
+github.com/myparsleycat/fairy/internal/text
+github.com/myparsleycat/fairy/internal/tooltip
+github.com/myparsleycat/fairy/internal/uia
+github.com/myparsleycat/fairy/internal/vectorpath
+github.com/myparsleycat/fairy/internal/win
+github.com/myparsleycat/fairy/keyboard
+github.com/myparsleycat/fairy/layout
+github.com/myparsleycat/fairy/motion
+github.com/myparsleycat/fairy/svg
+# golang.org/x/image v0.45.0
+## explicit; go 1.25.0
+golang.org/x/image/riff
+golang.org/x/image/vector
+golang.org/x/image/vp8
+golang.org/x/image/vp8l
+golang.org/x/image/webp
+# golang.org/x/sys v0.49.0
+## explicit; go 1.26.0
+golang.org/x/sys/cpu
+golang.org/x/sys/windows
+golang.org/x/sys/windows/registry
