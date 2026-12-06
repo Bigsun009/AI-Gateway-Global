@@ -230,7 +230,7 @@ func (o *Owner) execute(ctx context.Context, payload []byte, progress func(int, 
 	op := d.U32()
 	var e agp.Encoder
 	switch op {
-	case opModelDirectory, opLocalModels, opRegisterLocalModel, opLocalModelPlan, opLocalRuntimes, opRegisterLocalRuntime, opMatchLocalRuntime, opConfirmOfflineModelIdle:
+	case opModelDirectory, opLocalModels, opRegisterLocalModel, opLocalModelPlan, opLocalRuntimes, opRegisterLocalRuntime, opMatchLocalRuntime, opConfirmOfflineModelIdle, opProbeLocalRuntimeVersion:
 		err = o.executeModel(ctx, op, &d, &e, progress)
 	case opStatus:
 		if err = d.End(); err != nil {

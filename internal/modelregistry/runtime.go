@@ -30,6 +30,7 @@ type RuntimeEntry struct {
 	ProbeRevision  string                   `json:"probe_revision"`
 	ObservedAt     time.Time                `json:"observed_at"`
 	Qualification  string                   `json:"qualification"`
+	VersionProbe   VersionEvidence          `json:"version_probe,omitzero"`
 }
 type RuntimeSnapshot struct {
 	Version  int            `json:"version"`
@@ -38,6 +39,7 @@ type RuntimeSnapshot struct {
 type RuntimeRegistry struct {
 	dir    string
 	data   RuntimeSnapshot
+	probes runtimeProbeSnapshot
 	failed bool
 }
 
@@ -49,7 +51,7 @@ func KnownRuntime(s string) bool {
 	return false
 }
 func validRuntime(e RuntimeEntry) bool {
-	return hexID(e.ID, 16) && KnownRuntime(e.Family) && modelinspect.ValidateLocalFilePath(e.Path) == nil && validPlatform(e.Platform) && hexID(e.Fingerprint.SHA256, 32) && e.Fingerprint.Size > 0 && e.Fingerprint.Size <= MaxRuntimeBinaryBytes && (e.ExpectedSHA256 == "" || e.ExpectedSHA256 == e.Fingerprint.SHA256) && e.ProbeRevision == RuntimeRevision && !e.ObservedAt.IsZero() && e.Qualification == "not_tested"
+	return hexID(e.ID, 16) && KnownRuntime(e.Family) && modelinspect.ValidateLocalFilePath(e.Path) == nil && validPlatform(e.Platform) && hexID(e.Fingerprint.SHA256, 32) && e.Fingerprint.Size > 0 && e.Fingerprint.Size <= MaxRuntimeBinaryBytes && (e.ExpectedSHA256 == "" || e.ExpectedSHA256 == e.Fingerprint.SHA256) && e.ProbeRevision == RuntimeRevision && !e.ObservedAt.IsZero() && e.Qualification == "not_tested" && validVersionEvidence(e)
 }
 func validPlatform(p string) bool { return p == "windows/amd64" || p == "linux/amd64" }
 func validateRuntimes(s RuntimeSnapshot) error {
@@ -72,6 +74,9 @@ func OpenRuntimes(dir string) (*RuntimeRegistry, error) {
 		return nil, e
 	}
 	if e := validateRuntimes(r.data); e != nil {
+		return nil, e
+	}
+	if e := r.loadVersionProbes(); e != nil {
 		return nil, e
 	}
 	return r, nil
@@ -134,7 +139,7 @@ func (r *RuntimeRegistry) Upsert(path, family, expected string, fp modelinspect.
 		}
 		id = hex.EncodeToString(b[:])
 	}
-	entry := RuntimeEntry{id, path, family, runtime.GOOS + "/" + runtime.GOARCH, fp, pin, RuntimeRevision, time.Now().UTC(), "not_tested"}
+	entry := RuntimeEntry{id, path, family, runtime.GOOS + "/" + runtime.GOARCH, fp, pin, RuntimeRevision, time.Now().UTC(), "not_tested", VersionEvidence{}}
 	next := r.Snapshot()
 	if exists {
 		for i, v := range next.Runtimes {
@@ -149,7 +154,7 @@ func (r *RuntimeRegistry) Upsert(path, family, expected string, fp modelinspect.
 	if e = validateRuntimes(next); e != nil {
 		return RuntimeEntry{}, e
 	}
-	if e = saveCatalog(r.dir, runtimeFile, "runtimes.v1.tmp", MaxRuntimeCatalogBytes, next); e != nil {
+	if e = saveCatalog(r.dir, runtimeFile, "runtimes.v1.tmp", MaxRuntimeCatalogBytes, withoutVersionEvidence(next)); e != nil {
 		r.failed = true
 		return RuntimeEntry{}, e
 	}

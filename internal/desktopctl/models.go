@@ -71,10 +71,23 @@ func (c *Client) MatchLocalRuntime(ctx context.Context, modelID, runtimeID strin
 	err := c.call(ctx, opMatchLocalRuntime, func(e *agp.Encoder) { e.PutString(modelID); e.PutString(runtimeID) }, func(d *agp.Decoder) { modelDecode(d, &r) }, progress)
 	return r, err
 }
+func (c *Client) ProbeLocalRuntimeVersion(ctx context.Context, runtimeID, expectedSHA string, confirmed bool, progress func(int, int, string)) (modelregistry.VersionEvidence, error) {
+	var r modelregistry.VersionEvidence
+	err := c.call(ctx, opProbeLocalRuntimeVersion, func(e *agp.Encoder) { e.PutString(runtimeID); e.PutString(expectedSHA); e.PutBool(confirmed) }, func(d *agp.Decoder) { modelDecode(d, &r) }, progress)
+	return r, err
+}
 func modelProgress(progress func(int, int, string)) func(modelinspect.InspectionProgress) {
 	last := time.Time{}
 	sent := 0
+	versionSent := false
 	return func(p modelinspect.InspectionProgress) {
+		if p.Phase == "runtime_version" {
+			if progress != nil && !versionSent {
+				versionSent = true
+				progress(0, 100, p.Phase)
+			}
+			return
+		}
 		if progress == nil || p.Total <= 0 || p.Bytes < 0 || sent >= 24 || time.Since(last) < 3*time.Second {
 			return
 		}
@@ -143,6 +156,16 @@ func (o *Owner) executeModel(ctx context.Context, op uint32, d *agp.Decoder, e *
 			return err
 		}
 		r, err := service.MatchRuntime(ctx, o.path, modelID, runtimeID, modelProgress(progress))
+		if err != nil {
+			return err
+		}
+		return modelEncode(e, r)
+	case opProbeLocalRuntimeVersion:
+		id, expectedSHA, confirmed := d.String(32), d.String(64), d.Bool()
+		if err := d.End(); err != nil {
+			return err
+		}
+		r, err := service.ProbeRuntimeVersion(ctx, o.path, id, expectedSHA, confirmed, modelProgress(progress))
 		if err != nil {
 			return err
 		}

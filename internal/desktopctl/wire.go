@@ -46,6 +46,7 @@ const (
 	opRegisterLocalRuntime
 	opMatchLocalRuntime
 	opConfirmOfflineModelIdle
+	opProbeLocalRuntimeVersion
 )
 
 func putDevKitCheck(e *agp.Encoder, r devkit.CheckReport) {

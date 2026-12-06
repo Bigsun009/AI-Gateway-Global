@@ -224,7 +224,7 @@ func (c *Client) callLocked(ctx context.Context, op uint32, put func(*agp.Encode
 		case agp.Progress:
 			n, t, name := d.U32(), d.U32(), d.String(256)
 			validTotal := t == 19
-			if op == opRegisterLocalModel || op == opRegisterLocalRuntime || op == opMatchLocalRuntime {
+			if op == opRegisterLocalModel || op == opRegisterLocalRuntime || op == opMatchLocalRuntime || op == opProbeLocalRuntimeVersion {
 				validTotal = t == 100
 			}
 			if op == opDevKitCheck {

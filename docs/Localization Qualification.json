@@ -1,6 +1,6 @@
 {
-  "baseline": "M3.14.28",
-  "status": "Global source preview; direct HMI and approved support documents translated; backend localization incomplete",
+  "baseline": "M3.14.29",
+  "status": "Global source preview; new runtime-probe HMI and messages are in English; legacy backend localization remains incomplete",
   "direct_gui_literals_translated": 454,
   "original_files_changed": [
     "README.md",
@@ -18,18 +18,19 @@
     "internal/desktop/tray_windows.go",
     "build.ps1"
   ],
-  "full_go_tests": "passed on Linux x64, Go 1.27.4",
+  "full_go_tests": "passed on Linux x64, Go 1.27.4; 26 packages",
   "windows_go_vet": "passed",
   "windows_exe_cross_compile": "passed",
-  "windows_gui_test_compile": "M3.14.27 historical; M3.14.28 native GUI tests not run",
+  "windows_gui_test_compile": "historical GUI checks; M3.14.29 service native fixture compiled, not executed",
   "native_windows": "not tested",
   "dependency_tree": "283 files verified; unchanged",
   "remaining_localization": "Backend messages, CLI, classifier report text, data descriptions and some code comments; keep multilingual recognition terms and Unicode tests",
-  "publication": "Global source preview; synchronized M3.14.28 resource changes prepared",
+  "publication": "Global source preview; M3.14.29 synchronized changes prepared",
   "license_review": "Owner confirmed rights to own Model Inspector, OModel Builder and OmniLoom material; upstream notices preserved",
   "source_baseline_sha256": "04b5aa8bc85b09fc692d987be0a426d36ce2800bba4def9e17657bb407f84720",
   "packaging_script": "Preview output naming and root license copies changed; PowerShell execution not tested",
   "private_reference_documents": "Five supporting documents have English counterparts; original Russian copies remain in the private edition",
   "public_repo": "AI-Gateway-Global (separate public history)",
-  "resource_changes": "Shared Go implementation and tests are byte-identical across RU and EN. Both passed full Go tests, Linux/Windows vet, Fairy SDK verification and Windows x64 cross-compilation; native execution not tested."
+  "resource_changes": "Shared Go implementation and tests are byte-identical across RU and EN. Both passed full Go tests, Linux/Windows vet, Fairy SDK verification and Windows x64 cross-compilation; native execution not tested.",
+  "runtime_probe_changes": "Same functional logic and tests in RU and EN; new user-facing messages localized; version probe evidence does not authorize inference. Native Windows and real llama.cpp remain untested. Race detector timed out."
 }

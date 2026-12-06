@@ -1,4 +1,4 @@
-# Connecting an external agent — M3.14.28 Global preview
+# Connecting an external agent — M3.14.29 Global preview
 
 The Windows x64 executable has been cross-compiled. Native Windows and real Unsloth Desktop acceptance tests are still pending. The current build routes through a separate, running model backend; native model launch from the local registry is not implemented.
 
@@ -49,3 +49,13 @@ For M3.14.27 telemetry, Core process peaks exclude external models and the GUI c
 ## Resource planning (M3.14.28)
 
 The connection workflow and UI are unchanged. Alternative-profile search and atomic reservation preparation are implemented in Core's resource subsystem; actual model loading through the new profiles is not wired up. Do not treat an indicative plan as proof of execution.
+
+## Local llama.cpp version probe (M3.14.29)
+
+1. Stop the API and finish previous tasks. If a prior outcome is uncertain, verify that managed processes stopped before recovering admission.
+2. In Models and runtimes → Local runtimes, register an existing trusted Windows x64 executable under the llama.cpp family. Gateway does not download the runtime.
+3. Select it, choose “Probe startup and version…”, review the SHA-256 and trust the binary and all its DLLs, then choose “Trust and run probe”. Cancellation uses the existing operation controls.
+4. Review the historical result, exit code, recognized version, elapsed time and observed job commit when available. No model path is supplied; this is not inference qualification. Job Objects cap CPU, job commit and process count, not VRAM, filesystem access or network access.
+5. On rejection check fresh available RAM, manual reserve, tool limits and the runtime DLL set. Do not bypass identity or Core admission checks. If termination is uncertain, confirm it before recovery.
+
+The external agent cannot invoke this probe through HTTP or MCP. The public model ID remains `AI Gateway`. Evidence is stored separately in `gateway-state/runtime-probes.v1.json`; existing runtime registration format is unchanged. Native Windows acceptance is pending.

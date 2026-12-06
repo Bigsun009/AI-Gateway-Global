@@ -163,6 +163,21 @@ func run() error {
 		}
 		return nil
 	}
+	if len(os.Args) == 6 && os.Args[1] == "runtime-probe-version" && os.Args[5] == "--confirmed-trusted" {
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+		defer stop()
+		v, err := service.ProbeRuntimeVersion(ctx, os.Args[2], os.Args[3], os.Args[4], true, modelProgress())
+		if err != nil {
+			return err
+		}
+		if err = printJSON(v); err != nil {
+			return err
+		}
+		if v.Status != "version_reported" {
+			return fmt.Errorf("runtime version was not confirmed")
+		}
+		return nil
+	}
 	if len(os.Args) == 5 && os.Args[1] == "runtime-match" {
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 		defer stop()
@@ -290,7 +305,7 @@ func run() error {
 		}
 	}
 	if !(len(os.Args) == 3 && (os.Args[1] == "serve" || os.Args[1] == "doctor") || len(os.Args) == 4 && (os.Args[1] == "inspect-run" || os.Args[1] == "prepare")) {
-		fmt.Println("AI Gateway", version, "\nAI-Gateway.exe doctor gateway.cfg\nAI-Gateway.exe devkit-inventory\nAI-Gateway.exe devkit-status\nAI-Gateway.exe devkit-check\nAI-Gateway.exe devkit COMMAND [ARGS]\nAI-Gateway.exe devkit-location [ABSOLUTE_DIRECTORY]\nAI-Gateway.exe devkit-deploy SHA256\nAI-Gateway.exe discover\nAI-Gateway.exe gpu-info\nAI-Gateway.exe model-inspect gateway.cfg ABSOLUTE_MODEL_PATH [EXPECTED_SHA256]\nAI-Gateway.exe model-register gateway.cfg ABSOLUTE_MODEL_PATH [EXPECTED_SHA256]\nAI-Gateway.exe models gateway.cfg\nAI-Gateway.exe model-verify gateway.cfg MODEL_ID\nAI-Gateway.exe runtimes gateway.cfg\nAI-Gateway.exe runtime-register gateway.cfg FAMILY ABSOLUTE_EXE_PATH [EXPECTED_SHA256]\nAI-Gateway.exe runtime-verify gateway.cfg RUNTIME_ID\nAI-Gateway.exe runtime-match gateway.cfg MODEL_ID RUNTIME_ID\nAI-Gateway.exe projects gateway.cfg\nAI-Gateway.exe project-register gateway.cfg NAME ABSOLUTE_PATH\nAI-Gateway.exe project-create gateway.cfg NAME ABSOLUTE_PATH\nAI-Gateway.exe project-select gateway.cfg ID\nAI-Gateway.exe workspace-root gateway.cfg ABSOLUTE_PATH\nAI-Gateway.exe workspace-import gateway.cfg ID ABSOLUTE_FILE_PATH\nAI-Gateway.exe workspace-root-clear gateway.cfg --confirmed\nAI-Gateway.exe prepare gateway.example.cfg gateway.cfg\nAI-Gateway.exe inspect-run gateway.cfg run_ID\nAI-Gateway.exe serve gateway.cfg\nAI-Gateway.exe migrate-config gateway.cfg gateway.v2.cfg\nAI-Gateway.exe rollback-checkpoint gateway.cfg --confirmed-idle\nAI-Gateway.exe mcp-client list URL|devkit\nAI-Gateway.exe mcp-client call URL|devkit TOOL ARGUMENTS.json\nAI-Gateway.exe version")
+		fmt.Println("AI Gateway", version, "\nAI-Gateway.exe doctor gateway.cfg\nAI-Gateway.exe devkit-inventory\nAI-Gateway.exe devkit-status\nAI-Gateway.exe devkit-check\nAI-Gateway.exe devkit COMMAND [ARGS]\nAI-Gateway.exe devkit-location [ABSOLUTE_DIRECTORY]\nAI-Gateway.exe devkit-deploy SHA256\nAI-Gateway.exe discover\nAI-Gateway.exe gpu-info\nAI-Gateway.exe model-inspect gateway.cfg ABSOLUTE_MODEL_PATH [EXPECTED_SHA256]\nAI-Gateway.exe model-register gateway.cfg ABSOLUTE_MODEL_PATH [EXPECTED_SHA256]\nAI-Gateway.exe models gateway.cfg\nAI-Gateway.exe model-verify gateway.cfg MODEL_ID\nAI-Gateway.exe runtimes gateway.cfg\nAI-Gateway.exe runtime-register gateway.cfg FAMILY ABSOLUTE_EXE_PATH [EXPECTED_SHA256]\nAI-Gateway.exe runtime-verify gateway.cfg RUNTIME_ID\nAI-Gateway.exe runtime-probe-version gateway.cfg RUNTIME_ID SHA256 --confirmed-trusted\nAI-Gateway.exe runtime-match gateway.cfg MODEL_ID RUNTIME_ID\nAI-Gateway.exe projects gateway.cfg\nAI-Gateway.exe project-register gateway.cfg NAME ABSOLUTE_PATH\nAI-Gateway.exe project-create gateway.cfg NAME ABSOLUTE_PATH\nAI-Gateway.exe project-select gateway.cfg ID\nAI-Gateway.exe workspace-root gateway.cfg ABSOLUTE_PATH\nAI-Gateway.exe workspace-import gateway.cfg ID ABSOLUTE_FILE_PATH\nAI-Gateway.exe workspace-root-clear gateway.cfg --confirmed\nAI-Gateway.exe prepare gateway.example.cfg gateway.cfg\nAI-Gateway.exe inspect-run gateway.cfg run_ID\nAI-Gateway.exe serve gateway.cfg\nAI-Gateway.exe migrate-config gateway.cfg gateway.v2.cfg\nAI-Gateway.exe rollback-checkpoint gateway.cfg --confirmed-idle\nAI-Gateway.exe mcp-client list URL|devkit\nAI-Gateway.exe mcp-client call URL|devkit TOOL ARGUMENTS.json\nAI-Gateway.exe version")
 		return nil
 	}
 	cfg, err := config.Load(os.Args[2])
@@ -364,6 +379,12 @@ func modelProgress() func(modelinspect.InspectionProgress) {
 	var phase string
 	labels := map[string]string{"container_initial": "первичный SHA-256 контейнера", "payload_hash": "SHA-256 и CRC компонентов", "container_final": "повторный SHA-256 контейнера", "registry_initial": "первичный SHA-256 файла", "registry_final": "повторный SHA-256 файла", "registry_verify": "проверка SHA-256 зарегистрированного файла", "runtime_initial": "первичный SHA-256 рантайма", "runtime_final": "повторный SHA-256 рантайма"}
 	return func(p modelinspect.InspectionProgress) {
+		if p.Phase == "runtime_version" {
+			fmt.Fprintln(os.Stderr, "Running the runtime version probe…")
+			phase = p.Phase
+			last = time.Now()
+			return
+		}
 		now := time.Now()
 		if p.Phase != phase || now.Sub(last) >= time.Second || p.Bytes == p.Total {
 			fmt.Fprintf(os.Stderr, "Проверка (%s): %d / %d байт\n", labels[p.Phase], p.Bytes, p.Total)

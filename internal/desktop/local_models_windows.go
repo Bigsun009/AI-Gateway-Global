@@ -17,6 +17,7 @@ import (
 
 type localModelView struct {
 	confirmIdle                                         bool
+	confirmRuntimeProbe                                 string
 	contextTokens                                       string
 	directory                                           modelinspect.DirectoryCatalog
 	catalog                                             service.ModelCatalog
@@ -98,6 +99,7 @@ func (a *desktop) scanModels(path string) {
 			}
 			v.catalog = c
 			v.runtimes = rt
+			v.confirmRuntimeProbe = ""
 			v.registryPage = 0
 			v.match = nil
 			v.notice = fmt.Sprintf("Found: %d; objects checked: %d; skipped: %d", len(r.Candidates), r.Visited, r.Skipped)
@@ -330,7 +332,20 @@ func (a *desktop) localRuntimePanel(edit bool) *fairy.El {
 		if v.runtimeID == id {
 			label = "Selected"
 		}
-		nodes = append(nodes, small(r.Family+" · "+r.Platform), small(r.Path), btn(label, edit, func() { v.runtimeID = id; v.match = nil }))
+		nodes = append(nodes, small(r.Family+" · "+r.Platform), small(r.Path), btn(label, edit, func() { v.runtimeID = id; v.match = nil; v.confirmRuntimeProbe = "" }))
+		if v.runtimeID == id && r.Family == "llama.cpp" && r.Platform == "windows/amd64" {
+			if ev := r.VersionProbe; ev.Revision != "" {
+				status := map[string]string{"version_reported": "Version reported by the runtime", "version_unrecognized": "Version format unrecognized", "exit_failed": "Nonzero exit code", "output_truncated": "Output truncated"}[ev.Status]
+				nodes = append(nodes, small(fmt.Sprintf("Historical probe: %s · %s · exit %d · %d ms · %s", status, ev.ReportedVersion, ev.ExitCode, ev.DurationMS, ev.ObservedAt.Local().Format("2006-01-02 15:04:05"))))
+				if ev.PeakJobCommitBytes > 0 {
+					nodes = append(nodes, small(fmt.Sprintf("Peak job commit: %.1f MiB (not model memory)", float64(ev.PeakJobCommitBytes)/(1<<20))))
+				}
+			}
+			nodes = append(nodes, btn("Probe startup and version…", edit, func() { v.confirmRuntimeProbe = id }))
+			if v.confirmRuntimeProbe == id {
+				nodes = append(nodes, small("The selected EXE will run with --version. Confirm only a trusted EXE and all its DLLs. A Job Object limits CPU, memory and process count, but does not limit VRAM or isolate the filesystem or network. No model path is passed."), small("SHA-256: "+r.Fingerprint.SHA256), fairy.Row(btn("Trust and run probe", edit, func() { v.confirmRuntimeProbe = ""; a.probeLocalRuntimeVersion(id, r.Fingerprint.SHA256) }), btn("Cancel", true, func() { v.confirmRuntimeProbe = "" })).Gap(6).Wrap())
+			}
+		}
 	}
 	nodes = append(nodes, btn("Match model and runtime", edit && v.runtimeID != "" && v.matchModelID != "", a.matchLocalRuntime))
 	if m := v.match; m != nil {
@@ -351,6 +366,7 @@ func (a *desktop) refreshLocalRuntimes() {
 				return
 			}
 			a.localModels.runtimes = r
+			a.localModels.confirmRuntimeProbe = ""
 			a.localModels.notice = "Runtime catalog refreshed."
 		}
 	})
@@ -370,8 +386,27 @@ func (a *desktop) registerLocalRuntime() {
 			}
 			a.localModels.runtimes = list
 			a.localModels.runtimeID = r.ID
+			a.localModels.confirmRuntimeProbe = ""
 			a.localModels.match = nil
 			a.localModels.notice = "Runtime registered; not executed."
+		}
+	})
+}
+func (a *desktop) probeLocalRuntimeVersion(id, expectedSHA string) {
+	a.localModelTask(func(ctx context.Context, done chan struct{}) func() {
+		ev, err := a.client.ProbeLocalRuntimeVersion(ctx, id, expectedSHA, true, a.localProgress(ctx, done))
+		if err != nil {
+			return func() { a.localModels.notice = err.Error() }
+		}
+		list, err := a.client.LocalRuntimes()
+		return func() {
+			if err != nil {
+				a.localModels.notice = err.Error()
+				return
+			}
+			a.localModels.runtimes = list
+			a.localModels.notice = "Probe finished; inference is not qualified. " + ev.ReportedVersion
+			a.localModels.match = nil
 		}
 	})
 }
@@ -393,6 +428,11 @@ func (a *desktop) localProgress(ctx context.Context, done chan struct{}) func(in
 	return func(n, t int, phase string) {
 		fairy.GoQuiet(func() {
 			if a.toolDone == done && ctx.Err() == nil {
+				if phase == "runtime_version" {
+					a.localModels.notice = "Running the runtime version probe…"
+					a.refresh()
+					return
+				}
 				labels := map[string]string{"registry_initial": "Initial model SHA-256", "registry_final": "Final model SHA-256", "registry_verify": "Checking model SHA-256", "container_initial": "Initial container check", "container_final": "Final container check", "payload_hash": "Checking components", "runtime_initial": "Initial runtime SHA-256", "runtime_final": "Final runtime SHA-256"}
 				label := labels[phase]
 				if label == "" {
