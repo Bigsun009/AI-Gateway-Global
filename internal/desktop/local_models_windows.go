@@ -354,6 +354,26 @@ func (a *desktop) localRuntimePanel(edit bool) *fairy.El {
 			msg = m.Status
 		}
 		nodes = append(nodes, small(msg), small("Execution not authorized."))
+		if p := m.ProbePreflight; p != nil {
+			states := map[string]string{"unsupported_pair": "Requires GGUF / llama-cli.exe (Windows x64)", "unsupported_metadata": "Insufficient metadata or composite model", "invalid_limits": "Invalid diagnostic job limits", "version_probe_required": "Successful version probe required", "ram_unknown": "RAM observation unavailable", "reference_exceeds_job_budget": "Reference exceeds diagnostic job budget", "insufficient_ram_for_job_budget": "Available RAM is below the job limit", "reference_fits_unqualified": "Reference fits; inference remains unqualified"}
+			status := states[p.Status]
+			if status == "" {
+				status = p.Status
+			}
+			nodes = append(nodes, text("CPU probe preflight").Weight(600), small(status))
+			if p.ReferenceBytes > 0 {
+				nodes = append(nodes, small(fmt.Sprintf("Context %d · file %.1f MiB · KV F16 %.1f MiB · reference %.1f MiB", p.ContextTokens, float64(p.FileBytes)/(1<<20), float64(p.KVReferenceBytes)/(1<<20), float64(p.ReferenceBytes)/(1<<20))))
+				if p.RAM.Known {
+					nodes = append(nodes, small(fmt.Sprintf("RAM budget %.1f MiB", float64(p.RAM.Available)/(1<<20))))
+				} else {
+					nodes = append(nodes, small("RAM budget: no data"))
+				}
+				if p.JobCommitLimitBytes > 0 {
+					nodes = append(nodes, small(fmt.Sprintf("Job commit limit %.1f MiB", float64(p.JobCommitLimitBytes)/(1<<20))))
+				}
+			}
+			nodes = append(nodes, small("Excludes working buffers and overhead; not a measurement, authorization or launch."))
+		}
 	}
 	return fairy.Col(nodes...).Gap(8).WFull()
 }

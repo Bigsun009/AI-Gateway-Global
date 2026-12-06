@@ -149,15 +149,8 @@ func PlanModelsObserved(catalog modelregistry.Snapshot, ids []string, ram *telem
 		r := resource.PlacementRequest{ModelID: id}
 		for _, v := range catalog.Models {
 			if v.ID == id {
-				c, mp := v.Summary.Composition, v.Summary.MemoryProfile
-				// A narrow plain-text standalone GGUF reference only. Unknown buffers,
-				// projector/draft/alternative payloads and special contexts are excluded.
-				if v.Summary.Kind == "file" && v.Summary.RuntimeCandidate == "llama.cpp" && c.Components == 1 && containsMain(c.Roles) && !c.Embedding && !c.Reranker && !c.Projector && !c.Vision && !c.Audio && !c.Draft && !c.ExternalMTP && !c.IntegratedMTP && c.Speculative == "" && mp.KVBytesPerTokenF16 > 0 && mp.ContextLimit >= tokens && mp.KVBytesPerTokenF16 <= ^uint64(0)/tokens {
-					kv := mp.KVBytesPerTokenF16 * tokens
-					size := uint64(v.Fingerprint.Size)
-					if kv <= ^uint64(0)-size {
-						r.Options = []resource.Footprint{{ID: "file_plus_kv_f16_cpu_reference", RAM: size + kv, GPUIndex: -1}}
-					}
+				if size, kv, ok := PlainTextCPUReference(v, tokens); ok {
+					r.Options = []resource.Footprint{{ID: "file_plus_kv_f16_cpu_reference", RAM: size + kv, GPUIndex: -1}}
 				}
 				break
 			}

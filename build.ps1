@@ -2,7 +2,7 @@
 param([Parameter(Mandatory=$true)][string]$GoExe)
 $ErrorActionPreference = 'Stop'
 $GoExe = (Get-Item -LiteralPath $GoExe -ErrorAction Stop).FullName
-$Version = 'M3.14.29'
+$Version = 'M3.15.0'
 $Name = "AI-Gateway-Global $Version Preview Build"
 $Parent = Split-Path -Parent $PSScriptRoot
 $Output = Join-Path $Parent "AI-Gateway-Global.$Version.Preview.Build.zip"

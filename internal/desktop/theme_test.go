@@ -9,7 +9,7 @@ import (
 )
 
 func TestThemesAndContrast(t *testing.T) {
-	if len(themes) != 5 || themes[0].ID != "default" {
+	if len(themes) != 5 || themes[0].ID != "porcelain" {
 		t.Fatal("theme contract")
 	}
 	seen := map[string]bool{}
@@ -46,7 +46,7 @@ func TestThemePersistence(t *testing.T) {
 	if e := os.WriteFile(cfg, []byte("unchanged"), 0600); e != nil {
 		t.Fatal(e)
 	}
-	if v, e := loadTheme(dir); e != nil || v.ID != "default" {
+	if v, e := loadTheme(dir); e != nil || v.ID != "porcelain" {
 		t.Fatal(v, e)
 	}
 	for _, v := range themes {
@@ -66,13 +66,13 @@ func TestThemePersistence(t *testing.T) {
 	if e := os.WriteFile(filepath.Join(dir, themeFile), bytes.Repeat([]byte("x"), themeLimit+1), 0600); e != nil {
 		t.Fatal(e)
 	}
-	if v, e := loadTheme(dir); e == nil || v.ID != "default" {
+	if v, e := loadTheme(dir); e == nil || v.ID != "porcelain" {
 		t.Fatal(v, e)
 	}
 	if e := os.WriteFile(filepath.Join(dir, themeFile), []byte("unknown"), 0600); e != nil {
 		t.Fatal(e)
 	}
-	if v, e := loadTheme(dir); e == nil || v.ID != "default" {
+	if v, e := loadTheme(dir); e == nil || v.ID != "porcelain" {
 		t.Fatal(v, e)
 	}
 	if b, e := os.ReadFile(cfg); e != nil || string(b) != "unchanged" {
@@ -110,22 +110,23 @@ func TestIconGeometry(t *testing.T) {
 			}
 		}
 	}
-	if themes[0].IconBase != 0x3a4144 || themes[0].IconMark != 0xdcc59e {
-		t.Fatal("default icon colors changed")
+	legacy, ok := findTheme("default")
+	if !ok || legacy.IconBase != 0x3a4144 || legacy.IconMark != 0xdcc59e {
+		t.Fatal("legacy icon colors changed")
 	}
 }
 
-func TestDefaultPaletteUnchanged(t *testing.T) {
-	want := theme{"default", "Default", false, 0xf1f0ec, 0xffffff, 0xf4f3ef, 0x303436, 0x666963, 0x705c40, 0xd8d6cf, 0x9a6126, 0xe4e1d8, 0xe4dfd4, 0x705c40, 0xd6e3fc, 0x3a4144, 0xdcc59e}
-	if themes[0] != want {
-		t.Fatal("default palette changed")
+func TestSandstonePaletteUnchanged(t *testing.T) {
+	want := theme{"default", "Sandstone", false, 0xf1f0ec, 0xffffff, 0xf4f3ef, 0x303436, 0x666963, 0x705c40, 0xd8d6cf, 0x9a6126, 0xe4e1d8, 0xe4dfd4, 0x705c40, 0xd6e3fc, 0x3a4144, 0xdcc59e}
+	if got, ok := findTheme("default"); !ok || got != want {
+		t.Fatal("legacy palette changed")
 	}
 }
 
 func TestLegacyThemePreference(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, themeFile)
-	for old, want := range map[string]string{"white": "porcelain", "gray10": "silver-mist", "gray90": "graphite", "gray100": "nordic-slate"} {
+	for old, want := range map[string]string{"default": "default", "porcelain": "porcelain", "white": "porcelain", "gray10": "silver-mist", "gray90": "graphite", "gray100": "nordic-slate"} {
 		if err := os.WriteFile(path, []byte(old+"\n"), 0600); err != nil {
 			t.Fatal(err)
 		}

@@ -1,4 +1,4 @@
-# Connecting an external agent — M3.14.29 Global preview
+# Connecting an external agent — M3.15.0 Global preview
 
 The Windows x64 executable has been cross-compiled. Native Windows and real Unsloth Desktop acceptance tests are still pending. The current build routes through a separate, running model backend; native model launch from the local registry is not implemented.
 
@@ -59,3 +59,12 @@ The connection workflow and UI are unchanged. Alternative-profile search and ato
 5. On rejection check fresh available RAM, manual reserve, tool limits and the runtime DLL set. Do not bypass identity or Core admission checks. If termination is uncertain, confirm it before recovery.
 
 The external agent cannot invoke this probe through HTTP or MCP. The public model ID remains `AI Gateway`. Evidence is stored separately in `gateway-state/runtime-probes.v1.json`; existing runtime registration format is unchanged. Native Windows acceptance is pending.
+
+## GGUF / llama-cli CPU probe preflight
+
+1. Stop the API and finish existing tasks. Recover admission through the existing operator workflow if required.
+2. In Models and runtimes, register a GGUF and a trusted Windows x64 `llama-cli.exe`. Run the runtime version probe as described above.
+3. Select the model and runtime, then choose the model/runtime matching action. After the fingerprint checks, the CPU probe preflight panel shows the status, reference context of 512 tokens, file size and F16 KV reference, job commit limit and RAM observation when available.
+4. Review the reason for rejection without bypassing admission or automatically increasing limits. A positive reference does not authorize model loading. Large or composite models require separate qualification.
+
+Appearance defaults to Porcelain when no saved preference exists. The original theme is now Sandstone; its old `default` ID remains valid.

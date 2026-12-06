@@ -14,8 +14,8 @@ import (
 	"strings"
 )
 
-// Presentation-only roles. The default retains the original palette.
-// Four owner-approved calm palettes share the same control and icon geometry.
+// Presentation-only roles. Porcelain is the default for new preferences.
+// The legacy "default" ID is retained for Sandstone and rollback compatibility.
 type theme struct {
 	ID, Name                                                                                                           string
 	Dark                                                                                                               bool
@@ -23,8 +23,8 @@ type theme struct {
 }
 
 var themes = [...]theme{
-	{"default", "Default", false, 0xf1f0ec, 0xffffff, 0xf4f3ef, 0x303436, 0x666963, 0x705c40, 0xd8d6cf, 0x9a6126, 0xe4e1d8, 0xe4dfd4, 0x705c40, 0xd6e3fc, 0x3a4144, 0xdcc59e},
 	{"porcelain", "Porcelain", false, 0xf0efeb, 0xfaf9f6, 0xe7e8e4, 0x343e42, 0x58666b, 0x477975, 0xd0d5d1, 0x875019, 0xdce5df, 0xdbe8e3, 0x477975, 0xdbe8e3, 0x477975, 0xffffff},
+	{"default", "Sandstone", false, 0xf1f0ec, 0xffffff, 0xf4f3ef, 0x303436, 0x666963, 0x705c40, 0xd8d6cf, 0x9a6126, 0xe4e1d8, 0xe4dfd4, 0x705c40, 0xd6e3fc, 0x3a4144, 0xdcc59e},
 	{"silver-mist", "Silver Mist", false, 0xe9edf1, 0xf6f8fa, 0xdce3e9, 0x303e4d, 0x536577, 0x506d8b, 0xc6d0da, 0x875019, 0xdce5ec, 0xcfdce8, 0x506d8b, 0xcfdce8, 0x506d8b, 0xffffff},
 	{"graphite", "Graphite", true, 0x25292d, 0x30363c, 0x202428, 0xdce1e5, 0xa0adb5, 0x89b9b1, 0x414a52, 0xe3bd83, 0x344044, 0x384d4e, 0x89b9b1, 0x384d4e, 0x25292d, 0x89b9b1},
 	{"nordic-slate", "Nordic Slate", true, 0x293340, 0x354252, 0x232c37, 0xe1e7ee, 0xaab8ca, 0x91b2cf, 0x48576a, 0xe3bd83, 0x374555, 0x405469, 0x91b2cf, 0x405469, 0x232c37, 0x91b2cf},

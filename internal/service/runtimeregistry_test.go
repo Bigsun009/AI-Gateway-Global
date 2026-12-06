@@ -50,7 +50,7 @@ func TestRuntimeLifecycleAndMatch(t *testing.T) {
 		t.Fatal(v, e)
 	}
 	match, e := MatchRuntime(ctx, cfg, m.ID, a.ID, nil)
-	if e != nil || match.Status != "candidate_match_unqualified" || match.LaunchAllowed || match.MemoryEstimate != "unknown" {
+	if e != nil || match.Status != "candidate_match_unqualified" || match.LaunchAllowed || match.MemoryEstimate != "unknown" || match.ProbePreflight == nil || match.ProbePreflight.Status != "unsupported_pair" {
 		t.Fatal(match, e)
 	}
 	// Change the last byte without changing file size or mtime.
@@ -67,7 +67,7 @@ func TestRuntimeLifecycleAndMatch(t *testing.T) {
 		t.Fatal(v, e)
 	}
 	match, e = MatchRuntime(ctx, cfg, m.ID, a.ID, nil)
-	if e != nil || match.Status != "runtime_content_changed" || match.LaunchAllowed {
+	if e != nil || match.Status != "runtime_content_changed" || match.LaunchAllowed || match.ProbePreflight != nil {
 		t.Fatal(match, e)
 	}
 	file := filepath.Join(state, "runtimes.v1.json")
@@ -88,7 +88,7 @@ func TestRuntimeLifecycleAndMatch(t *testing.T) {
 		t.Fatal(e)
 	}
 	match, e = MatchRuntime(ctx, cfg, m.ID, a.ID, nil)
-	if e != nil || match.Status != "model_content_changed" {
+	if e != nil || match.Status != "model_content_changed" || match.ProbePreflight != nil {
 		t.Fatal(match, e)
 	}
 	s, dirty, e := checkpoint.Open(state)

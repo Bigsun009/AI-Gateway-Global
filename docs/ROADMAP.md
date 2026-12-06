@@ -3,7 +3,7 @@
 The roadmap describes planned engineering work, not a release schedule.
 
 1. Complete remaining English localization of backend messages, diagnostics, code comments and catalog descriptions; retain multilingual recognition and Unicode tests.
-2. Maintain the published M3.14.29 source preview, verify native Windows behavior and reproducible offline builds; promote to a fully localized release only after acceptance.
+2. Maintain the published M3.15.0 source preview, verify native Windows behavior and reproducible offline builds; promote to a fully localized release only after acceptance.
 3. Qualify actual model runtimes and record measured memory and performance profiles.
 4. Connect the tested M3.14.28 logical wave reservations to qualified profiles and the managed runtime lifecycle.
 5. Support multi-model residency and safe sequential execution waves.
@@ -16,4 +16,4 @@ The acceptance criterion for software development tasks is a verified executable
 
 No production readiness, schedule or runtime coverage guarantee is implied.
 
-M3.14.29 implements a bounded operator-only version probe. Next: verify native Windows execution, then qualify an actual single model and measure its memory footprint before connecting reservations to loading. Version evidence alone is not model qualification.
+The version probe and advisory CPU preflight are implemented. Next: verify native Windows execution and qualify an actual single model with checked CLI features and measured memory before connecting reservations to loading. Version evidence and preflight are not model qualification.

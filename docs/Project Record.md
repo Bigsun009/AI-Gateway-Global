@@ -1,14 +1,14 @@
 # AI Gateway — consolidated project record
 
-**Normative record · 0.3.14.29 · December 6, 2026**
+**Normative record · 0.3.15.0 · December 6, 2026**
 
-**Current milestone M3.14.29:** the original source, Windows x64 EXE and supporting documentation are aligned. Historical results below are supplemented by the latest checks at the end of this record. Native Windows acceptance is outstanding. See [Agent Connection](<Agent Connection.md>). The Global edition is a separate English localization preview; its cross-compilation is not native acceptance.
+**Current milestone M3.15.0:** the original source, Windows x64 EXE and supporting documentation are aligned. Historical results below are supplemented by the latest checks at the end of this record. Native Windows acceptance is outstanding. See [Agent Connection](<Agent Connection.md>). The Global edition is a separate English localization preview; its cross-compilation is not native acceptance.
 
 AI Gateway connects a user client, local model runtime, external agent runtime and development tools. Core decides whether work may start, which route and permissions apply, and what evidence establishes completion. DevKit provides tools, component versions and stack recommendations. The owner selects projects, connections and permissions.
 
 | Parameter | Current value |
 |---|---|
-| AI Gateway | 0.3.14.29 |
+| AI Gateway | 0.3.15.0 |
 | AI DevKit | 0.6.0 P03, P03-R1 registry |
 | Distribution target | Windows 10/11 x64 |
 | Gateway status | Windows x64 build, full Linux Go tests and Linux/Windows vet passed on the development stand; native HMI, actual local runtimes and Unsloth not verified. |
@@ -67,7 +67,7 @@ Contract violations include retrying an uncertain task, writing outside a grant,
 
 ## 03 · Architecture and component responsibilities
 
-**Target Model Gateway decomposition.** The approved Overall Workflow.png diagram supplements the operational transport diagram below. Core remains the single owner of decisions and resources. The model management subsystem comprises Model Inspector, Model Registry, Resource Budget, Runtime Qualifier, Model Balancer, Relay Planner, Runtime Controller and Package Reader. The user's model directory is read without altering the original GGUF and `.omodel` files. Model executors include LLM, embedding, reranker, Vision, Audio and other qualified families. M3.14.29 implements identification, registries, separate memory budgeting, wave planning, logical reservations and a controlled runtime version probe. Measured model passports, inference admission, loading/unloading and direct runtime access to package components remain unqualified. AI DevKit and the agent domain remain part of the overall architecture.
+**Target Model Gateway decomposition.** The approved Overall Workflow.png diagram supplements the operational transport diagram below. Core remains the single owner of decisions and resources. The model management subsystem comprises Model Inspector, Model Registry, Resource Budget, Runtime Qualifier, Model Balancer, Relay Planner, Runtime Controller and Package Reader. The user's model directory is read without altering the original GGUF and `.omodel` files. Model executors include LLM, embedding, reranker, Vision, Audio and other qualified families. The current implementation includes identification, registries, separate memory budgeting, wave planning, logical reservations, a controlled runtime version probe and advisory CPU model-pair preflight. Measured model passports, inference admission, loading/unloading and direct runtime access to package components remain unqualified. AI DevKit and the agent domain remain part of the overall architecture.
 
 ```text
 Windows panel ── AGP ──► Main Gateway process / Core
@@ -475,3 +475,12 @@ Next: bind measurements to actual owned runtimes (Job Object, fingerprint, machi
 - Review all five permanent documents at every milestone: project record, technology stack, AI DevKit target stack, functional concept and overall workflow.
 - Correct outdated content within the existing layout; preserve styles, fonts, filenames and formats. Compare the workflow diagram against the owner-approved reference. Maintain corresponding RU and Global language editions.
 - Distinguish the target state from implemented and verified functionality. Preserve historical records as historical records. An unchanged DevKit stack or inventory must not be presented as newly qualified.
+
+## M3.15.0 — default appearance and CPU model-probe preflight
+
+- Start the next milestone series; the last version index must not exceed 20. Application version: 0.3.15.0. Porcelain is the default when no saved preference is available; the original palette is now named Sandstone. All five palettes and icon geometry are unchanged. Existing explicit selections are preserved. The historic `default` ID continues to select Sandstone and preserves rollback compatibility. No configuration or registry schema migration is required.
+- The existing Core now provides deterministic ProbePreflight after model/runtime matching and complete fingerprint revalidation. The existing RuntimeMatch response carries an optional `probe_preflight` object over AGP and CLI. No additional controller, process or internal LLM is introduced, and no catalog entry is modified by this assessment.
+- Narrow diagnostic reference: a GGUF / `llama-cli.exe` pair for Windows x64, matching successful historical runtime version evidence, and known F16 KV geometry. The fixed reference context is 512 tokens. Composite models, unsupported roles, unknown geometry and overflow are excluded. The executable name and metadata do not establish CLI feature support or absence of sharding. No model is executed.
+- A single Core function provides the file-size-plus-KV reference for both preflight and placement planning. Compare that reference with the configured diagnostic job commit limit, then separately compare the entire job limit with available physical RAM after the manual reserve and 12% headroom. Unknown RAM is not shown as a zero measurement. The positive result `reference_fits_unqualified` is not a measured footprint, an admission grant or a guarantee of inference. The current diagnostic commit limit remains 128–2048 MiB; limits are not automatically raised. This reference omits working buffers, GPU placement, runtime overhead and actual mmap behavior.
+- Verification: full Linux Go tests (26 tested packages in each edition), Linux and Windows vet, validation of 283 Fairy files and Go 1.27.4 Windows GUI x64 cross-compilation without CGO in both editions. Regression checks cover default appearance, legacy ID and palette, file identity, version evidence, unsupported metadata, overflow, unknown RAM and budget exhaustion. Native Windows GUI, actual llama.cpp inference, measured model RAM/VRAM, live multi-model residency and real Unsloth Desktop integration remain unverified.
+- Next: a bounded real-model CPU trial with explicit trust, CLI feature verification, component identity and actual measurements; then model passports, execution admission and lifecycle integration. Do not equate advisory placement or preflight with permission to load models.

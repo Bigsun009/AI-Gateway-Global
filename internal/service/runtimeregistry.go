@@ -4,8 +4,10 @@ import (
 	"aigateway/internal/checkpoint"
 	"aigateway/internal/config"
 	"aigateway/internal/core"
+	"aigateway/internal/core/subengine/telemetry"
 	"aigateway/internal/modelinspect"
 	"aigateway/internal/modelregistry"
+	"aigateway/internal/toolpolicy"
 	"context"
 	"errors"
 	"fmt"
@@ -26,6 +28,7 @@ type RuntimeVerification struct {
 	Qualification string                   `json:"qualification"`
 }
 type RuntimeMatch struct {
+	ProbePreflight  *core.ProbePreflight     `json:"probe_preflight,omitempty"`
 	ModelID         string                   `json:"model_id"`
 	RuntimeID       string                   `json:"runtime_id"`
 	Status          string                   `json:"status"`
@@ -187,6 +190,8 @@ func MatchRuntime(ctx context.Context, configPath, modelID, runtimeID string, pr
 				v.Status = "declared_family_mismatch"
 			default:
 				v.Status = "candidate_match_unqualified"
+				p := core.AssessModelProbe(m, r, telemetry.ReadHostMemory(), uint64(cfg.HostRAMFloorMiB)<<20, toolpolicy.Effective(cfg.ToolLimits))
+				v.ProbePreflight = &p
 			}
 			return true
 		})

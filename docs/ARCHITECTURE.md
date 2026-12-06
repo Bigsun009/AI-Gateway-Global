@@ -1,6 +1,6 @@
 # Architecture and development status
 
-Baseline: M3.14.29. The full source snapshot is published as an English localization preview; native Windows acceptance remains outstanding.
+Baseline: M3.15.0. The full source snapshot is published as an English localization preview; native Windows acceptance remains outstanding.
 
 AI-Gateway (Global) is intended to orchestrate local models and provide controlled development tools to external agents. It is not a model package builder, nor a replacement for the external chat interface.
 
@@ -45,3 +45,5 @@ If a complete model set cannot fit safely, schedule sequential waves with confir
 For the detailed engineering record, see [Project Record](<Project Record.md>) and [Technology Stack](<Technology Stack.html>).
 
 M3.14.29 adds an operator-only, bounded llama.cpp version probe through the existing offline model admission path and Windows Job Object executor. Historical evidence is recorded separately from runtime registration. No model-loading authorization is derived from the probe. Native execution acceptance remains outstanding.
+
+The existing Core also provides advisory CPU probe preflight for a freshly matched GGUF/llama-cli pair, using the same metadata reference as the placement planner. It does not start a process, record measured model footprints or issue a resource grant.

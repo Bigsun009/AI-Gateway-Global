@@ -81,6 +81,8 @@ func (a *desktop) appearancePage() *fairy.El {
 		}
 		if t.ID == "default" {
 			mode = "Original palette"
+		} else if t.ID == "porcelain" {
+			mode = "Light · default"
 		}
 		swatches := []*fairy.El{}
 		for _, c := range []uint32{t.Background, t.Surface, t.Paper, t.Ink, t.Accent, t.Selected} {
