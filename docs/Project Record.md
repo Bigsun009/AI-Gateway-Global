@@ -67,6 +67,8 @@ Contract violations include retrying an uncertain task, writing outside a grant,
 
 ## 03 · Architecture and component responsibilities
 
+**Target Model Gateway decomposition.** The approved Overall Workflow.png diagram supplements the operational transport diagram below. Core remains the single owner of decisions and resources. The model management subsystem comprises Model Inspector, Model Registry, Resource Budget, Runtime Qualifier, Model Balancer, Relay Planner, Runtime Controller and Package Reader. The user's model directory is read without altering the original GGUF and `.omodel` files. Model executors include LLM, embedding, reranker, Vision, Audio and other qualified families. M3.14.29 implements identification, registries, separate memory budgeting, wave planning, logical reservations and a controlled runtime version probe. Measured model passports, inference admission, loading/unloading and direct runtime access to package components remain unqualified. AI DevKit and the agent domain remain part of the overall architecture.
+
 ```text
 Windows panel ── AGP ──► Main Gateway process / Core
                                      │
@@ -467,3 +469,9 @@ Next: bind measurements to actual owned runtimes (Job Object, fingerprint, machi
 - The separate canonical `gateway-state/runtime-probes.v1.json` catalog stores at most 32 historical observations, bounded to 256 KiB with a SHA-256 checksum and existing atomic persistence. Evidence is associated with the exact registration and binary fingerprint. It records the probe revision and time, status, narrowly recognized self-reported version, exit code, output truncation, duration, available observed peak job commit and applied limits. Arbitrary output is not persisted. Re-registration or a changed fingerprint invalidates old evidence; missing metrics are not fabricated. Corrupt evidence fails closed without deleting data. The original `runtimes.v1.json` schema is unchanged; older builds ignore the separate evidence file. Before rollback, finish tasks, stop Gateway and back up gateway-state.
 - **Scope:** runtime qualification remains `not_tested`; model loading and inference are not authorized. No measured model RAM/VRAM footprint, GPU qualification, server launch or live multimodel residency is claimed. Next step: controlled measurement with a single actual model. No new dependencies, global services, internal LLMs or HMI theme changes.
 - **Verification:** Go 1.27.4, full Linux Go tests (26 tested packages in both editions), Linux/Windows vet, 283-file Fairy SDK validation and Windows GUI x64 cross-compilation without CGO. Regression tests cover the fingerprint guard, cancellation, separate evidence persistence, version/exit handling, memory admission and AGP contract. A native Windows test executable containing a controlled child fixture was compiled, not run; real llama.cpp and the native Windows UI remain untested. Race detector did not complete within the call limit.
+
+### M3.14.29 supporting documentation control
+
+- Review all five permanent documents at every milestone: project record, technology stack, AI DevKit target stack, functional concept and overall workflow.
+- Correct outdated content within the existing layout; preserve styles, fonts, filenames and formats. Compare the workflow diagram against the owner-approved reference. Maintain corresponding RU and Global language editions.
+- Distinguish the target state from implemented and verified functionality. Preserve historical records as historical records. An unchanged DevKit stack or inventory must not be presented as newly qualified.

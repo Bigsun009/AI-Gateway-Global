@@ -127,7 +127,7 @@ footer {margin-top:36px;border-top:1px solid var(--line);padding:16px 0;color:va
 <rect class="outer" height="55" rx="5" width="162" x="5" y="310"></rect><text class="t12" x="86" y="326">Models and runtimes</text><text class="t10" x="86" y="342">OModel · GGUF · LLM</text><text class="t10" x="86" y="355">Code · analysis · OCR</text>
 <rect class="outer" height="55" rx="5" width="162" x="183" y="310"></rect><text class="t12" x="264" y="326">AI DevKit</text><text class="t10" x="264" y="342">Go · Rust · Python · SDK</text><text class="t10" x="264" y="355">Compilation · tests</text>
 </svg>
-<figcaption>Two interfaces connect Unsloth Desktop to the unified three-domain AI Gateway architecture.</figcaption>
+<figcaption>Two interfaces connect Unsloth Desktop to the unified three-domain AI Gateway architecture. The approved Overall Workflow diagram details the model domain.</figcaption>
 </figure>
 <div class="panel arch-notes">
 <article><h3>Unsloth Desktop</h3><p>The user entry point: chat, task definition, material upload and interaction with the agent. Physical model selection and runtime management are delegated to Gateway. The agent receives information about selected models, their roles, runtimes and execution progress; physical execution evidence is kept distinct from configured targets.</p></article>
@@ -137,7 +137,7 @@ footer {margin-top:36px;border-top:1px solid var(--line);padding:16px 0;color:va
 <article><h3>Local infrastructure</h3><p>Models, runtimes and tools connect to AI Gateway. Local functions operate autonomously without mandatory cloud services; components run in-process or as managed sidecars.</p></article>
 </div></div>
 <div class="contours">
-<article><h3>Model Gateway</h3><div class="role">Model and inference management</div><p>Selects and coordinates model executors according to Core requirements.</p><ul><li>Identifies models and their capabilities.</li><li>Selection, loading, unloading and routing.</li><li>CPU, GPU, RAM and VRAM management.</li></ul></article>
+<article><h3>Model Gateway</h3><div class="role">Model and inference management</div><p>Selects and coordinates model executors according to Core requirements. Model Inspector and Model Registry identify model composition and capabilities; Resource Budget, Runtime Qualifier, Model Balancer and Relay Planner support evidence-based selection and placement; Runtime Controller and Package Reader manage executors and access to composite models.</p><ul><li>Identifies models and their capabilities.</li><li>Selection, loading, unloading and routing.</li><li>CPU, GPU, RAM and VRAM management.</li></ul></article>
 <article><h3>Agent Gateway</h3><div class="role">Agent execution coordination</div><p>Links the agent workflow with model and tool capabilities without duplicating plan ownership.</p><ul><li>Interaction with agents and tools.</li><li>Coordination of operations and results.</li><li>Supports operation without requiring Hermes.</li></ul></article>
 <article><h3>SDK &amp; Build Gateway</h3><div class="role">Engineering tooling</div><p>Organizes development operations through AI DevKit in a controlled environment.</p><ul><li>SDK registry and stack recommendations.</li><li>Build, testing and diagnostics.</li><li>Managed directories and artifacts.</li></ul></article>
 </div>
@@ -181,7 +181,7 @@ footer {margin-top:36px;border-top:1px solid var(--line);padding:16px 0;color:va
 <div class="outcome"><article class="example"><h3>Example user request</h3><blockquote>Create a Windows 11 x64 desktop program in Go using Fairy. It must display current CPU and RAM usage. Build the program, run tests, correct any defects and save the working EXE to the specified folder.</blockquote></article><article class="result-box"><h3>Engineering cycle results</h3><ul><li>Windows x64 executable.</li><li>Source code and required project materials.</li><li>Compilation and test results, explicitly identifying unverified aspects.</li><li>Instructions for running the software.</li></ul></article></div>
 <div class="closing"><strong>AI Gateway combines intelligent execution with real engineering tools.</strong> A task is complete when a working, verified artifact meets the agreed requirements, not when a text message merely claims the build succeeded.</div>
 </section>
-<footer><span>AI Gateway · Target functional state presentation</span><span>Architecture concept M3.14.27 · not a report of current build readiness</span></footer>
+<footer><span>AI Gateway · Target functional state presentation</span><span>Architecture concept M3.14.29 · not a report of current build readiness</span></footer>
 </main>
 </body>
 </html>
