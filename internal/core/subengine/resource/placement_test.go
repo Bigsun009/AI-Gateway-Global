@@ -1,6 +1,7 @@
 package resource
 
 import (
+	"fmt"
 	"math"
 	"reflect"
 	"testing"
@@ -68,6 +69,32 @@ func TestPlacementRejectsInvalidAndUnknown(t *testing.T) {
 	b.RAM.Known = false
 	p, e = BuildWaves(b, r)
 	if e != nil || p.State != "ram_unknown" {
+		t.Fatal(p, e)
+	}
+}
+
+func TestReconsiderEarlierProfileBeforeNewWave(t *testing.T) {
+	b := PlacementBudget{RAM: MemoryPool{Known: true, Available: 20}, GPUs: []DevicePool{{Index: 0, Memory: MemoryPool{Known: true, Available: 8}}}}
+	r := []PlacementRequest{{"main", []Footprint{{"gpu", 4, 7, 0}, {"cpu", 12, 0, -1}}}, {"embed", []Footprint{{"gpu", 2, 4, 0}}}}
+	p, e := BuildWaves(b, r)
+	if e != nil || p.State != "fits_together" || p.Waves[0].Models[0].ID != "cpu" || p.SearchSteps == 0 || p.SearchLimited {
+		t.Fatal(p, e)
+	}
+	again, e := BuildWaves(b, r)
+	if e != nil || !reflect.DeepEqual(p, again) {
+		t.Fatal(again, e)
+	}
+}
+
+func TestAlternativeSearchBoundedFallback(t *testing.T) {
+	b := PlacementBudget{RAM: MemoryPool{Known: true, Available: 16}}
+	r := make([]PlacementRequest, 0, 17)
+	for i := 0; i < 16; i++ {
+		r = append(r, PlacementRequest{fmt.Sprint(i), []Footprint{{"a", 1, 0, -1}, {"b", 1, 0, -1}}})
+	}
+	r = append(r, PlacementRequest{"last", []Footprint{{"only", 1, 0, -1}}})
+	p, e := BuildWaves(b, r)
+	if e != nil || !p.SearchLimited || p.SearchSteps != MaxPlacementSearchSteps || len(p.Waves) != 2 || len(p.Waves[0].Models) != 16 || len(p.Waves[1].Models) != 1 {
 		t.Fatal(p, e)
 	}
 }

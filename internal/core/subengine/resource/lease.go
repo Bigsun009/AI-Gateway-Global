@@ -48,10 +48,13 @@ const (
 )
 
 type entry struct {
-	id       string
-	deadline time.Time
-	demand   Budget
-	phase    phase
+	id                 string
+	deadline           time.Time
+	demand             Budget
+	phase              phase
+	devices            []DeviceReservation
+	reservedAt         time.Time
+	observationExpires time.Time
 }
 type Manager struct {
 	mu      sync.Mutex
@@ -80,6 +83,18 @@ func (m *Manager) Reserve(id string, deadline, now time.Time, b Budget) error {
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	// A generic memory request has no fresh placement observation. While a
+	// wave lease is held, do not let such a request consume its observed RAM
+	// budget or bypass device-specific VRAM accounting.
+	for _, e := range m.entries {
+		if (b[RAMBytes] > 0 && !e.observationExpires.IsZero()) || (b[VRAMBytes] > 0 && len(e.devices) > 0) {
+			return ErrCapacity
+		}
+	}
+	return m.reserveLocked(id, deadline, b, nil, time.Time{}, time.Time{})
+}
+
+func (m *Manager) reserveLocked(id string, deadline time.Time, b Budget, devices []DeviceReservation, reservedAt, observationExpires time.Time) error {
 	free := -1
 	for i, e := range m.entries {
 		if e.id == id {
@@ -101,7 +116,7 @@ func (m *Manager) Reserve(id string, deadline, now time.Time, b Budget) error {
 	for k, n := range b {
 		m.used[k] += n
 	}
-	m.entries[free] = entry{id, deadline, b, reserved}
+	m.entries[free] = entry{id: id, deadline: deadline, demand: b, phase: reserved, devices: devices, reservedAt: reservedAt, observationExpires: observationExpires}
 	return nil
 }
 func (m *Manager) Dispatch(id string, now time.Time) bool {
@@ -111,6 +126,9 @@ func (m *Manager) Dispatch(id string, now time.Time) bool {
 		e := &m.entries[i]
 		if id != "" && e.id == id && e.phase == reserved {
 			if !e.deadline.IsZero() && !now.Before(e.deadline) {
+				return false
+			}
+			if !e.observationExpires.IsZero() && (now.Before(e.reservedAt) || now.After(e.observationExpires)) {
 				return false
 			}
 			e.phase = dispatched
@@ -173,11 +191,13 @@ type Dimension struct {
 	Reserved uint64 `json:"reserved"`
 }
 type Lease struct {
-	TaskID   string      `json:"task_id"`
-	Phase    string      `json:"phase"`
-	Deadline time.Time   `json:"deadline,omitempty"`
-	Expired  bool        `json:"deadline_expired"`
-	Demand   []Dimension `json:"demand"`
+	TaskID             string              `json:"task_id"`
+	Phase              string              `json:"phase"`
+	Deadline           time.Time           `json:"deadline,omitempty"`
+	Expired            bool                `json:"deadline_expired"`
+	Demand             []Dimension         `json:"demand"`
+	GPUVRAM            []DeviceReservation `json:"gpu_vram,omitempty"`
+	ObservationExpires time.Time           `json:"observation_expires_at,omitzero"`
 }
 type Snapshot struct {
 	Version             int         `json:"version"`
@@ -206,6 +226,8 @@ func (m *Manager) Snapshot(now time.Time) Snapshot {
 				v.Demand = append(v.Demand, Dimension{names[k], l.Known, l.Capacity, n})
 			}
 		}
+		v.GPUVRAM = append([]DeviceReservation(nil), e.devices...)
+		v.ObservationExpires = e.observationExpires
 		s.Leases = append(s.Leases, v)
 	}
 	return s

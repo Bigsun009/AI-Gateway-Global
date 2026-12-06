@@ -1,4 +1,4 @@
-# Connecting an external agent — M3.14.27 Global preview
+# Connecting an external agent — M3.14.28 Global preview
 
 The Windows x64 executable has been cross-compiled. Native Windows and real Unsloth Desktop acceptance tests are still pending. The current build routes through a separate, running model backend; native model launch from the local registry is not implemented.
 
@@ -45,3 +45,7 @@ For the M3.14.25 local catalog, stop API before connecting the folder. If previo
 For M3.14.26 residency planning, refresh catalog and re-identify stale entries before selecting models/context. The display includes available RAM with manual reserve and peak headroom, per-device GPU pools when NVML is available, package alternatives and conditional CPU waves for a limited class of GGUF. Missing measured profiles is expected until qualification. The plan does not load real models; do not alter working API configuration or unpack packages manually.
 
 For M3.14.27 telemetry, Core process peaks exclude external models and the GUI child. The GPU probe can run while API is stopped. Separate readings include GPU load, used/free VRAM and memory-controller utilization. Stale or unavailable observations are explicit. Compare native results with Windows Task Manager using matching semantics and time intervals: commit and working set measure different things.
+
+## Resource planning (M3.14.28)
+
+The connection workflow and UI are unchanged. Alternative-profile search and atomic reservation preparation are implemented in Core's resource subsystem; actual model loading through the new profiles is not wired up. Do not treat an indicative plan as proof of execution.

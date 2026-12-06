@@ -1,14 +1,14 @@
 # AI Gateway — consolidated project record
 
-**Normative record · 0.3.14.27 · December 6, 2026**
+**Normative record · 0.3.14.28 · December 6, 2026**
 
-**Current milestone M3.14.27:** the original source, Windows x64 EXE and supporting documentation are aligned. Historical results below are supplemented by the latest checks at the end of this record. Native Windows acceptance is outstanding. See [Agent Connection](<Agent Connection.md>). The Global edition is a separate English localization preview; its cross-compilation is not native acceptance.
+**Current milestone M3.14.28:** the original source, Windows x64 EXE and supporting documentation are aligned. Historical results below are supplemented by the latest checks at the end of this record. Native Windows acceptance is outstanding. See [Agent Connection](<Agent Connection.md>). The Global edition is a separate English localization preview; its cross-compilation is not native acceptance.
 
 AI Gateway connects a user client, local model runtime, external agent runtime and development tools. Core decides whether work may start, which route and permissions apply, and what evidence establishes completion. DevKit provides tools, component versions and stack recommendations. The owner selects projects, connections and permissions.
 
 | Parameter | Current value |
 |---|---|
-| AI Gateway | 0.3.14.27 |
+| AI Gateway | 0.3.14.28 |
 | AI DevKit | 0.6.0 P03, P03-R1 registry |
 | Distribution target | Windows 10/11 x64 |
 | Gateway status | Windows x64 build, full Linux Go tests and Linux/Windows vet passed on the development stand; native HMI, actual local runtimes and Unsloth not verified. |
@@ -449,3 +449,12 @@ Reviewed OmniLoom 2.0.1 files `internal/machine/{machine,sensors,machine_windows
 Development baseline: Go 1.27.4 Linux x64 full `go test -mod=vendor -count=1 ./...`, Linux and Windows-target vet passed. CPU delta/reset, commit overflow, absent/zero metrics, cache copies, truncated AGP, partial GPUs, freshness and shared observation source tests passed. Windows ABI/counter test compiled, not run; Windows x64 GUI EXE built without CGO. Native HMI, actual Windows/NVML hardware readings, llama.cpp qualification, model passports, multi-model residency and Unsloth software build remain unverified.
 
 Next: bind measurements to actual owned runtimes (Job Object, fingerprint, machine/run configuration, peak RAM/VRAM, confirmed exit), run llama.cpp qualification trials and feed measured profiles into planning. Add disk/network sensors only at bounded cost and with real data. Telemetry must not become fictitious admission.
+
+## M3.14.28 — alternative profiles and atomic memory reservations
+
+- `resource.BuildWaves`: model order and profile preference are preserved. When the current wave cannot fit another model, the planner tries alternative profiles within that wave before opening the next one. Search is bounded to 4,096 attempts per plan. If exhausted, a valid greedy plan remains; `search_steps` and `search_limited` expose search effort. Global optimality is not guaranteed. A required model without a fitting profile prevents a partial executable plan.
+- `resource.Manager.ReserveWave`: atomic logical reservation preparation for an entire wave in the existing Core resource manager, without a second controller. RAM totals, per-device VRAM, known static limits, unique model IDs in a wave, consistent totals and arithmetic bounds are checked. Rejection leaves state unchanged. Manual RAM reserve and 12% headroom are unchanged. Until physical consumption is reconciled, all outstanding leases are conservatively subtracted from available memory; resident allocations may be counted twice.
+- RAM/GPU observations older than 5 seconds, future timestamps or inconsistent pools cannot authorize a reservation. Dispatch checks the original observation expiry; it is not automatically extended. Expiry never frees a running or unconfirmed task. Existing Settle / explicit quarantine recovery handles release; lease snapshots expose device-specific VRAM. A generic VRAM request cannot bypass device accounting; new generic RAM requests are blocked while a wave lease is held.
+- **Implementation boundary:** verified with synthetic profiles only; the new reservation path is not yet wired to actual model loading. Core retains its previous admission policy (unknown RAM/VRAM limits fail closed), and unqualified model plans remain preliminary. Qualification passports and hardware enforcement are not fabricated. No new dependencies, processes, internal LLMs, storage formats, GUI or configuration changes.
+- **Verified:** Go 1.27.4, full uncached Go test suite, Linux/Windows x64 vet, verification of all 283 Fairy files and Windows GUI cross-compilation without CGO in both editions. Race detector for `resource` and `core` in RU; the shared modified code is identical in both editions. New tests cover alternative selection, determinism, search bound, distinct GPUs, concurrent reservation, stale/forged observations, inconsistent totals, quarantine and expiry before dispatch. Native Windows execution and actual model runtime measurements were not performed.
+- Next: a controlled llama.cpp probe and measured passport bound to model, runtime, configuration and hardware; then connect these qualified profiles and reservations to Core's actual execution lifecycle. Native acceptance and real Unsloth testing remain pending.

@@ -1,6 +1,6 @@
 # Architecture and development status
 
-Baseline: M3.14.27. The full source snapshot is published as an English localization preview; native Windows acceptance remains outstanding.
+Baseline: M3.14.28. The full source snapshot is published as an English localization preview; native Windows acceptance remains outstanding.
 
 AI-Gateway (Global) is intended to orchestrate local models and provide controlled development tools to external agents. It is not a model package builder, nor a replacement for the external chat interface.
 
@@ -31,6 +31,8 @@ These blocks describe functional responsibilities, not separate processes.
 ## Implemented in the development baseline
 
 The baseline includes OpenAI-compatible routing and streaming, runtime registration, GGUF and OModel inspection, alternative package component analysis, preliminary RAM/VRAM budgeting, deterministic wave planning, system and Core process telemetry, and a desktop HMI with five themes.
+
+M3.14.28 adds bounded alternative-profile search within each wave and tested atomic logical RAM/per-device VRAM reservation preparation in the existing resource manager. The new reservation path is not yet connected to actual model loading; measured profiles and explicit limits are required. No physical quota or live residency is claimed.
 
 Runtime registration is not native execution qualification. Model process consumption must not be attributed to Core. Native Windows acceptance and real multi-model execution remain outstanding.
 

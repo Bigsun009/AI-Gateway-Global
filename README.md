@@ -2,7 +2,7 @@
 
 **Local AI model orchestration and developer tooling for Windows 10/11 x64.**
 
-Development baseline: `0.3.14.27` (M3.14.27). This is an English localization preview, a public source preview, not a production release. Native Windows acceptance and remaining backend localization are outstanding.
+Development baseline: `0.3.14.28` (M3.14.28). This is an English localization preview, a public source preview, not a production release. Native Windows acceptance and remaining backend localization are outstanding.
 
 AI Gateway is a personal, independently maintained engineering project. Its goal is to let external AI agents use a single local model endpoint and a controlled software development toolchain, rather than merely generating source code. The public model ID is `AI Gateway`.
 
@@ -75,3 +75,12 @@ Next engineering priorities: qualify actual model runtimes, record measured mode
 ## License
 
 License for owner-authored AI Gateway code: Apache License, Version 2.0 (SPDX: `Apache-2.0`). Existing third-party licenses and notices remain in effect. The owner confirmed rights to the imported original components; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license does not grant rights to third-party model weights or runtimes.
+
+## M3.14.28 — alternative profiles and atomic memory reservations
+
+- `resource.BuildWaves`: model order and profile preference are preserved. When the current wave cannot fit another model, the planner tries alternative profiles within that wave before opening the next one. Search is bounded to 4,096 attempts per plan. If exhausted, a valid greedy plan remains; `search_steps` and `search_limited` expose search effort. Global optimality is not guaranteed. A required model without a fitting profile prevents a partial executable plan.
+- `resource.Manager.ReserveWave`: atomic logical reservation preparation for an entire wave in the existing Core resource manager, without a second controller. RAM totals, per-device VRAM, known static limits, unique model IDs in a wave, consistent totals and arithmetic bounds are checked. Rejection leaves state unchanged. Manual RAM reserve and 12% headroom are unchanged. Until physical consumption is reconciled, all outstanding leases are conservatively subtracted from available memory; resident allocations may be counted twice.
+- RAM/GPU observations older than 5 seconds, future timestamps or inconsistent pools cannot authorize a reservation. Dispatch checks the original observation expiry; it is not automatically extended. Expiry never frees a running or unconfirmed task. Existing Settle / explicit quarantine recovery handles release; lease snapshots expose device-specific VRAM. A generic VRAM request cannot bypass device accounting; new generic RAM requests are blocked while a wave lease is held.
+- **Implementation boundary:** verified with synthetic profiles only; the new reservation path is not yet wired to actual model loading. Core retains its previous admission policy (unknown RAM/VRAM limits fail closed), and unqualified model plans remain preliminary. Qualification passports and hardware enforcement are not fabricated. No new dependencies, processes, internal LLMs, storage formats, GUI or configuration changes.
+- **Verified:** Go 1.27.4, full uncached Go test suite, Linux/Windows x64 vet, verification of all 283 Fairy files and Windows GUI cross-compilation without CGO in both editions. Race detector for `resource` and `core` in RU; the shared modified code is identical in both editions. New tests cover alternative selection, determinism, search bound, distinct GPUs, concurrent reservation, stale/forged observations, inconsistent totals, quarantine and expiry before dispatch. Native Windows execution and actual model runtime measurements were not performed.
+- Next: a controlled llama.cpp probe and measured passport bound to model, runtime, configuration and hardware; then connect these qualified profiles and reservations to Core's actual execution lifecycle. Native acceptance and real Unsloth testing remain pending.

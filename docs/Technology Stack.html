@@ -12,7 +12,7 @@ h1,h2{line-height:1.2}table{width:100%;border-collapse:collapse}th,td{text-align
 </head>
 <body>
 <h1>AI Gateway technology stack</h1>
-<p>AI Gateway 0.3.14.27 is implemented in Go; the target distribution is a single Windows 10/11 x64 executable. The Windows EXE has been built and the Linux test stand and Windows static analysis have passed; native Windows and Unsloth tests remain outstanding.</p>
+<p>AI Gateway 0.3.14.28 is implemented in Go; the target distribution is a single Windows 10/11 x64 executable. The Windows EXE has been built and the Linux test stand and Windows static analysis have passed; native Windows and Unsloth tests remain outstanding.</p>
 <table>
 <thead><tr><th scope="col">Layer</th><th scope="col">Technologies</th></tr></thead>
 <tbody>
@@ -37,5 +37,6 @@ h1,h2{line-height:1.2}table{width:100%;border-collapse:collapse}th,td{text-align
 <p><strong>M3.14.25:</strong> deterministic Model Inspector based on OModel Builder 9.3.6; GGUF and .omodel reading, model catalog, runtime registration and matching, preliminary multi-model planning and F16 KV estimates. Builder families: llama.cpp, stable-diffusion.cpp, onnxruntime, pytorch, audio.cpp, moss-tts.cpp and nemo-speech.cpp. Actual execution of the new local runtimes has not been qualified. There is no internal LLM or package builder.</p>
 <p><strong>M3.14.26:</strong> after reviewing OmniLoom 2.0.1, the .omodel variant rules and separate memory budgets were adapted; a deterministic wave planner was integrated into Core's existing resource subsystem. Measured placement profiles, native executor qualification and loading admission remain unimplemented. No new dependencies.</p>
 <p><strong>M3.14.27:</strong> expanded Core telemetry: system commit (GetPerformanceInfo), private process memory and peaks (PROCESS_MEMORY_COUNTERS_EX), handles, Core CPU, and separate GPU, VRAM and memory-controller readings through a protected NVML probe. One observation source serves GUI, Core and planning; stale GPU pools are excluded from the plan. No new dependencies. Native Windows measurements require acceptance.</p>
+<p><strong>M3.14.28:</strong> bounded alternative-profile reconsideration within each wave; atomic logical RAM and per-device VRAM reservations in the existing Core manager. Freshness, aggregate and quarantine checks. Actual loading admission is not wired up; measured profiles are absent. No new dependencies.</p>
 </body>
 </html>

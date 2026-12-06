@@ -12,6 +12,9 @@ const MaxPlacementModels = 128
 const MaxPlacementOptions = 32
 const MaxPlacementDevices = 16
 
+// Bound alternative search across the entire plan, not per model.
+const MaxPlacementSearchSteps = 4096
+
 type MemoryObservation struct {
 	Total uint64 `json:"total"`
 	Free  uint64 `json:"free"`
@@ -78,13 +81,17 @@ type Wave struct {
 	VRAM   map[int]uint64 `json:"vram"`
 }
 type PlacementPlan struct {
-	State   string   `json:"state"`
-	Blocked []string `json:"blocked"`
-	Waves   []Wave   `json:"waves"`
+	State         string   `json:"state"`
+	Blocked       []string `json:"blocked"`
+	Waves         []Wave   `json:"waves"`
+	SearchSteps   int      `json:"search_steps,omitempty"`
+	SearchLimited bool     `json:"search_limited,omitempty"`
 }
 
-// BuildWaves is a bounded deterministic greedy planner, preserving input
-// order. It never silently drops a required model. Waves assume previous
+// BuildWaves preserves input order and tries the preferred profile first.
+// If a model cannot fit in the current wave, a bounded search can reconsider
+// earlier placements before opening a new wave. It is not a global optimizer.
+// It never silently drops a required model. Waves assume previous
 // allocations have been confirmed released; no active model is evicted here.
 // A caller must separately verify fresh measurements and acquire leases.
 func BuildWaves(b PlacementBudget, requests []PlacementRequest) (PlacementPlan, error) {
@@ -136,34 +143,93 @@ func BuildWaves(b PlacementBudget, requests []PlacementRequest) (PlacementPlan, 
 		used := w.VRAM[o.GPUIndex]
 		return ok && g.Known && used <= g.Available && o.VRAM <= g.Available-used
 	}
+	add := func(w *Wave, r PlacementRequest, o Footprint) {
+		w.RAM += o.RAM
+		if o.GPUIndex >= 0 {
+			w.VRAM[o.GPUIndex] += o.VRAM
+		}
+		w.Models = append(w.Models, Placement{r.ModelID, o})
+	}
+	undo := func(w *Wave, o Footprint) {
+		w.RAM -= o.RAM
+		if o.GPUIndex >= 0 {
+			w.VRAM[o.GPUIndex] -= o.VRAM
+			if w.VRAM[o.GPUIndex] == 0 {
+				delete(w.VRAM, o.GPUIndex)
+			}
+		}
+		w.Models = w.Models[:len(w.Models)-1]
+	}
 	pick := func(w *Wave, r PlacementRequest) bool {
 		for _, o := range r.Options {
 			if fits(*w, o) {
-				w.RAM += o.RAM
-				if o.GPUIndex >= 0 {
-					w.VRAM[o.GPUIndex] += o.VRAM
-				}
-				w.Models = append(w.Models, Placement{r.ModelID, o})
+				add(w, r, o)
 				return true
 			}
 		}
 		return false
 	}
+	// Search only the current contiguous wave. The greedy plan remains valid
+	// if the search budget is exhausted. Failed searches do not mutate it.
+	var search func(*Wave, []PlacementRequest, int) bool
+	search = func(w *Wave, group []PlacementRequest, i int) bool {
+		if i == len(group) {
+			return true
+		}
+		for _, o := range group[i].Options {
+			if p.SearchSteps >= MaxPlacementSearchSteps {
+				p.SearchLimited = true
+				return false
+			}
+			p.SearchSteps++
+			if !fits(*w, o) {
+				continue
+			}
+			add(w, group[i], o)
+			if search(w, group, i+1) {
+				return true
+			}
+			undo(w, o)
+			if p.SearchLimited {
+				return false
+			}
+		}
+		return false
+	}
 	w := newWave()
-	for _, r := range requests {
+	start := 0
+	for i, r := range requests {
 		if pick(&w, r) {
 			continue
 		}
-		if len(w.Models) > 0 {
-			p.Waves = append(p.Waves, w)
-			w = newWave()
-		}
-		if !pick(&w, r) {
+		// If even an empty wave cannot fit this model, no earlier profile can help.
+		single := newWave()
+		if !pick(&single, r) {
 			p.State = "no_fitting_profile"
 			p.Blocked = append(p.Blocked, r.ModelID)
 			p.Waves = []Wave{}
 			return p, nil
 		}
+		// Avoid pointless search when there are no alternative profiles.
+		alternatives := false
+		for _, q := range requests[start : i+1] {
+			if len(q.Options) > 1 {
+				alternatives = true
+				break
+			}
+		}
+		if alternatives && !p.SearchLimited {
+			candidate := newWave()
+			if search(&candidate, requests[start:i+1], 0) {
+				w = candidate
+				continue
+			}
+		}
+		if len(w.Models) > 0 {
+			p.Waves = append(p.Waves, w)
+		}
+		w = single
+		start = i
 	}
 	if len(w.Models) > 0 {
 		p.Waves = append(p.Waves, w)
